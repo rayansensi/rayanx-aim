@@ -1,0 +1,730 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>RAYAN X AIM | Tactical Calibration Suite</title>
+
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="RAYAN X AIM" />
+  <link id="apple-icon" rel="apple-touch-icon" href="" />
+
+  <style>
+    :root {
+      --bg: #08080a;
+      --panel: #101014;
+      --panel2: #16161c;
+      --border: #262630;
+      --red: #e11d2a;
+      --red-glow: rgba(225, 29, 42, 0.35);
+      --green: #10b981;
+      --text: #f4f4f6;
+      --muted: #8a8a98;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, monospace, sans-serif; }
+    body {
+      background-color: var(--bg);
+      background-image: linear-gradient(rgba(255,255,255,0.02) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.02) 1px, transparent 1px);
+      background-size: 24px 24px;
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      padding-bottom: 78px;
+    }
+    .app-wrap { width: 100%; max-width: 440px; padding: 14px; }
+
+    /* LOGIN VIEW */
+    .login-screen {
+      min-height: 92vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 20px 6px;
+    }
+    .lang-pill {
+      align-self: flex-end;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-size: 11px;
+      font-weight: 800;
+      padding: 6px 12px;
+      border-radius: 6px;
+      letter-spacing: 1px;
+    }
+    .brand-hero { text-align: center; margin: auto 0; }
+    .brand-hero .top-word {
+      font-size: 38px;
+      font-weight: 900;
+      letter-spacing: 2px;
+      color: #ffffff;
+      line-height: 0.95;
+      text-transform: uppercase;
+    }
+    .brand-hero .bot-word {
+      font-size: 46px;
+      font-weight: 900;
+      letter-spacing: 3px;
+      color: var(--red);
+      text-shadow: 0 0 25px var(--red-glow);
+      line-height: 1;
+      text-transform: uppercase;
+    }
+    .brand-hero .tagline {
+      margin-top: 16px;
+      font-size: 10.5px;
+      letter-spacing: 2.5px;
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    .key-box-area { width: 100%; }
+    .lbl-row {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 1.5px;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+    .red-sq { width: 7px; height: 7px; background: var(--red); display: inline-block; }
+    .input-group {
+      display: flex;
+      align-items: center;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 4px;
+      margin-bottom: 10px;
+    }
+    .input-group input {
+      flex: 1;
+      background: transparent;
+      border: none;
+      color: #fff;
+      padding: 11px 10px;
+      font-size: 13.5px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      outline: none;
+    }
+    .paste-btn {
+      background: var(--panel2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 8px 13px;
+      border-radius: 4px;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 1px;
+      cursor: pointer;
+    }
+    .status-note {
+      font-size: 11.5px;
+      color: #d4d4d8;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+    .unlock-btn {
+      width: 100%;
+      background: var(--red);
+      color: #fff;
+      border: none;
+      padding: 15px;
+      font-size: 15px;
+      font-weight: 900;
+      letter-spacing: 2px;
+      border-radius: 6px;
+      cursor: pointer;
+      box-shadow: 0 6px 24px var(--red-glow);
+    }
+    .unlock-btn:active { transform: scale(0.98); }
+
+    /* DASHBOARD HEADER */
+    .dash-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 10px;
+    }
+    .dash-title { font-size: 18px; font-weight: 900; letter-spacing: 1.5px; }
+    .server-pill {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      padding: 6px 10px;
+      border-radius: 5px;
+      font-size: 10.5px;
+      font-weight: 800;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .sub-status {
+      display: flex;
+      justify-content: space-between;
+      font-size: 11.5px;
+      color: var(--muted);
+      margin-bottom: 14px;
+    }
+    .sub-status span strong { color: var(--red); }
+
+    /* TACTICAL CARDS */
+    .t-card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 15px;
+      margin-bottom: 14px;
+    }
+    .t-card-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 6px;
+    }
+    .t-num { color: var(--red); font-weight: 900; font-size: 13px; margin-right: 6px; }
+    .t-name { font-weight: 900; font-size: 14px; letter-spacing: 1px; }
+    .safe-tag {
+      background: rgba(16, 185, 129, 0.12);
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      color: var(--green);
+      font-size: 10px;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 4px;
+      margin-left: 8px;
+    }
+    .t-desc { font-size: 12px; color: var(--muted); line-height: 1.4; margin-bottom: 14px; }
+
+    /* SQUARE TACTICAL SWITCH */
+    .tac-switch { position: relative; display: inline-block; width: 46px; height: 24px; }
+    .tac-switch input { opacity: 0; width: 0; height: 0; }
+    .tac-slider {
+      position: absolute; cursor: pointer; top: 0; left: 0; right: 0; bottom: 0;
+      background-color: #272732; transition: .2s; border-radius: 3px;
+    }
+    .tac-slider:before {
+      position: absolute; content: ""; height: 18px; width: 18px; left: 3px; bottom: 3px;
+      background-color: #9ca3af; transition: .2s; border-radius: 2px;
+    }
+    input:checked + .tac-slider { background-color: var(--red); }
+    input:checked + .tac-slider:before { transform: translateX(22px); background-color: #fff; }
+
+    /* SKILL CHIPS GRID */
+    .chip-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 7px;
+    }
+    .chip-btn {
+      background: var(--panel2);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      padding: 9px 4px;
+      font-size: 10.5px;
+      font-weight: 800;
+      letter-spacing: 0.8px;
+      border-radius: 4px;
+      cursor: pointer;
+      text-transform: uppercase;
+    }
+    .chip-btn.active {
+      background: rgba(225, 29, 42, 0.2);
+      border-color: var(--red);
+      color: #fff;
+    }
+
+    /* AIM POINT VISUALIZER */
+    .custom-box {
+      border: 1px solid var(--red);
+      background: rgba(225, 29, 42, 0.06);
+      border-radius: 6px;
+      padding: 11px 13px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+    .custom-box strong { font-size: 13px; display: block; }
+    .custom-box span { font-size: 11px; color: var(--muted); }
+    .red-check {
+      background: var(--red);
+      color: #fff;
+      width: 24px;
+      height: 24px;
+      border-radius: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      font-size: 13px;
+    }
+
+    .aim-big-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 12px;
+    }
+    .aim-pct { font-size: 32px; font-weight: 900; color: var(--red); }
+    .aim-pct small { font-size: 13px; color: #fff; font-weight: 700; margin-left: 4px; }
+
+    .visualizer-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 0.4fr 1fr;
+      align-items: center;
+      gap: 8px;
+      background: #0b0b0e;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 14px 10px;
+    }
+    .zone-labels { display: flex; flex-direction: column; justify-content: space-between; height: 170px; font-size: 11.5px; color: var(--muted); }
+    .zone-row { display: flex; justify-content: space-between; border-bottom: 1px dashed #23232e; padding-bottom: 4px; }
+    .zone-row.active-zone { color: #fff; font-weight: 800; border-bottom-color: var(--red); }
+
+    /* VERTICAL SLIDER */
+    .v-slider-wrap { height: 170px; display: flex; align-items: center; justify-content: center; }
+    input[type=range].v-range {
+      -webkit-appearance: none;
+      width: 165px;
+      height: 6px;
+      background: #272732;
+      border-radius: 4px;
+      transform: rotate(-90deg);
+      outline: none;
+    }
+    input[type=range].v-range::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      width: 22px;
+      height: 14px;
+      background: #fff;
+      border: 2px solid var(--red);
+      border-radius: 3px;
+      cursor: pointer;
+    }
+
+    /* SILHOUETTE SVG */
+    .silhouette-box { position: relative; height: 170px; display: flex; align-items: center; justify-content: center; }
+    #crosshair-line {
+      position: absolute;
+      left: 10%;
+      right: 10%;
+      border-top: 1.5px dashed var(--red);
+      transition: top 0.15s ease;
+      pointer-events: none;
+    }
+    #crosshair-box {
+      position: absolute;
+      width: 16px;
+      height: 16px;
+      border: 2px solid var(--red);
+      background: rgba(225, 29, 42, 0.25);
+      left: 50%;
+      transform: translate(-50%, -50%);
+      transition: top 0.15s ease;
+    }
+
+    /* SENSI OUTPUT MINI GRID */
+    .sensi-mini-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 7px;
+      margin-top: 12px;
+    }
+    .s-mini {
+      background: var(--panel2);
+      border: 1px solid var(--border);
+      padding: 8px;
+      border-radius: 5px;
+      text-align: center;
+    }
+    .s-mini span { display: block; font-size: 10px; color: var(--muted); }
+    .s-mini strong { font-size: 15px; color: #fff; font-weight: 900; }
+
+    select {
+      width: 100%;
+      background: var(--panel2);
+      border: 1px solid var(--border);
+      color: #fff;
+      padding: 11px;
+      border-radius: 6px;
+      font-size: 12.5px;
+      font-weight: 700;
+      margin-bottom: 10px;
+      outline: none;
+    }
+
+    /* BOTTOM NAV BAR */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: #0b0b0e;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-around;
+      padding: 8px 0 12px;
+      z-index: 99;
+    }
+    .b-nav-item {
+      background: none;
+      border: none;
+      color: var(--muted);
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 1px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      cursor: pointer;
+      position: relative;
+      padding-top: 4px;
+    }
+    .b-nav-item.active { color: var(--red); }
+    .b-nav-item.active::before {
+      content: "";
+      position: absolute;
+      top: -8px;
+      width: 24px;
+      height: 3px;
+      background: var(--red);
+    }
+
+    .error { color: var(--red); font-size: 12px; font-weight: 700; margin-top: 8px; text-align: center; display: none; }
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+  <div class="app-wrap">
+
+    <!-- LOGIN SCREEN -->
+    <div id="login-view" class="login-screen">
+      <div class="lang-pill">🌐 EN • VIP</div>
+
+      <div class="brand-hero">
+        <div class="top-word">RAYAN X</div>
+        <div class="bot-word">AIM PRO</div>
+        <div class="tagline">NO ACCOUNT. NO PASSWORD. JUST YOUR KEY.</div>
+      </div>
+
+      <div class="key-box-area">
+        <div class="lbl-row"><span class="red-sq"></span> ACCESS KEY</div>
+        <div class="input-group">
+          <input type="text" id="key-input" placeholder="ENTER VIP LICENSE KEY..." autocomplete="off" />
+          <button class="paste-btn" onclick="pasteKey()">PASTE</button>
+        </div>
+        <div class="status-note"><span class="red-sq"></span> 100% Main ID Safe • Cloud Sensitivity Engine</div>
+        <button class="unlock-btn" id="login-btn" onclick="verifyKey()">UNLOCK</button>
+        <div id="login-error" class="error"></div>
+      </div>
+    </div>
+
+    <!-- DASHBOARD -->
+    <div id="dashboard-view" class="hidden">
+      <div class="dash-header">
+        <div class="dash-title">FEATURES</div>
+        <div class="server-pill">🗄️ CLOUD • NO-BAN</div>
+      </div>
+      <div class="sub-status">
+        <span>changes apply immediately</span>
+        <span><strong>ACTIVE</strong> / VIP</span>
+      </div>
+
+      <!-- TAB: FEATURES (MAIN) -->
+      <div id="tab-features">
+        <!-- 01 SKILL CALIBRATION -->
+        <div class="t-card">
+          <div class="t-card-head">
+            <div><span class="t-num">01</span><span class="t-name">SKILL PRESET</span></div>
+            <label class="tac-switch"><input type="checkbox" checked><span class="tac-slider"></span></label>
+          </div>
+          <div class="t-desc">Select active rush character combo to tune drag curve.</div>
+          <div class="chip-grid" id="skill-chips">
+            <button class="chip-btn active" onclick="pickSkill(this, 0)">MOCO</button>
+            <button class="chip-btn" onclick="pickSkill(this, 2)">CLU</button>
+            <button class="chip-btn" onclick="pickSkill(this, -1)">SHIROU</button>
+            <button class="chip-btn" onclick="pickSkill(this, 1)">OTHO</button>
+            <button class="chip-btn" onclick="pickSkill(this, 2)">IRIS</button>
+            <button class="chip-btn" onclick="pickSkill(this, -2)">DASHA</button>
+          </div>
+        </div>
+
+        <!-- 02 AIM POINT CALIBRATOR -->
+        <div class="t-card">
+          <div class="t-card-head">
+            <div>
+              <span class="t-num">02</span><span class="t-name">AIM POINT</span>
+              <span class="safe-tag">100% Safe</span>
+            </div>
+            <label class="tac-switch"><input type="checkbox" checked><span class="tac-slider"></span></label>
+          </div>
+          <div class="t-desc">Calibrates vertical drag sensitivity from chest to head. Drag slider to set degree.</div>
+
+          <select id="device-select" onchange="recalcSensi()">
+            <option value="120">📱 iPhone Pro / Pro Max / 120Hz Android</option>
+            <option value="60" selected>📱 iPhone Standard (11 / 12 / 13 / 14 / 15)</option>
+            <option value="compact">📱 iPhone X / XS / SE / Compact Screen</option>
+            <option value="android">🤖 Android 60Hz–90Hz (Redmi / Samsung / Vivo)</option>
+          </select>
+
+          <div class="custom-box">
+            <div>
+              <strong>Custom Calibration</strong>
+              <span>40% – 90% Drag Curve</span>
+            </div>
+            <div class="red-check">✓</div>
+          </div>
+
+          <div class="aim-big-row">
+            <div class="aim-pct"><span id="aim-val">90%</span> <small>Custom</small></div>
+            <div style="font-size:11.5px; color:var(--muted);">Height of aim</div>
+          </div>
+
+          <div class="visualizer-grid">
+            <div class="zone-labels">
+              <div class="zone-row active-zone" id="z-head"><span>90%</span><span>Head</span></div>
+              <div class="zone-row" id="z-neck"><span>73%</span><span>Neck</span></div>
+              <div class="zone-row" id="z-chest"><span>50%</span><span>Shoulders</span></div>
+            </div>
+
+            <div class="v-slider-wrap">
+              <input type="range" min="40" max="90" value="90" class="v-range" id="aim-slider" oninput="updateAimSlider(this.value)" />
+            </div>
+
+            <div class="silhouette-box">
+              <svg width="76" height="150" viewBox="0 0 80 160" fill="none">
+                <circle cx="40" cy="24" r="14" stroke="#525260" stroke-width="2" fill="#181820"/>
+                <path d="M16 58C16 48 26 44 40 44C54 44 64 48 64 58L68 115H54L52 152H28L26 115H12L16 58Z" stroke="#525260" stroke-width="2" fill="#181820"/>
+              </svg>
+              <div id="crosshair-line" style="top: 24px;"></div>
+              <div id="crosshair-box" style="top: 24px;"></div>
+            </div>
+          </div>
+
+          <!-- LIVE CALCULATED SENSITIVITY -->
+          <div class="sensi-mini-grid">
+            <div class="s-mini"><span>GENERAL</span><strong id="out-gen">195</strong></div>
+            <div class="s-mini"><span>RED DOT</span><strong id="out-red">190</strong></div>
+            <div class="s-mini"><span>FIRE BTN</span><strong id="out-btn" style="color:var(--red);">44%</strong></div>
+            <div class="s-mini"><span>2X SCOPE</span><strong id="out-2x">184</strong></div>
+            <div class="s-mini"><span>4X SCOPE</span><strong id="out-4x">176</strong></div>
+            <div class="s-mini"><span>DPI / CURSOR</span><strong id="out-dpi" style="font-size:11px;">Single</strong></div>
+          </div>
+
+          <button class="unlock-btn" style="margin-top:12px; font-size:13px; padding:12px;" onclick="copySensi()">COPY CALIBRATED SENSI 📋</button>
+        </div>
+      </div>
+
+      <!-- TAB: GUNS -->
+      <div id="tab-guns" class="hidden">
+        <div class="t-card">
+          <div class="t-card-head"><span class="t-name">🔫 WEAPON DRAG PRESETS</span></div>
+          <div class="t-desc">Recommended swipe speed for one-tap headshots.</div>
+          <div class="custom-box"><div><strong>M1887 Shotgun</strong><span>Fast J-Drag • Aim Below Feet</span></div><div class="red-check">1-TAP</div></div>
+          <div class="custom-box"><div><strong>Desert Eagle</strong><span>Medium-Fast • Chest Level Aim</span></div><div class="red-check">CS</div></div>
+          <div class="custom-box"><div><strong>MP40 SMG</strong><span>Straight Up • 6-Bullet Burst</span></div><div class="red-check">RUSH</div></div>
+          <div class="custom-box" style="margin-bottom:0;"><div><strong>Woodpecker / AC80</strong><span>Smooth Slow Drag • Neck Aim</span></div><div class="red-check">MID</div></div>
+        </div>
+      </div>
+
+      <!-- TAB: MANAGE / IOS PROFILE -->
+      <div id="tab-manage" class="hidden">
+        <div class="t-card">
+          <div class="t-card-head"><span class="t-name">📲 iOS PROFILE & DEVICE GUIDE</span></div>
+          <div class="t-desc" id="user-key-info">VIP Key Active & Device Locked.</div>
+          <button class="unlock-btn" style="font-size:12.5px; padding:13px; margin-bottom:12px;" onclick="downloadProfile()">⬇️ INSTALL iOS PROFILE (.mobileconfig)</button>
+          <div class="t-desc" style="background:#0b0b0e; padding:10px; border-radius:6px; border-left:3px solid var(--red);">
+            <strong style="color:#fff;">iPhone Touch Optimization:</strong><br>
+            1. Settings → Accessibility → Touch → Touch Accommodations → <strong>ON (0.10s)</strong><br>
+            2. AssistiveTouch → Tracking Sensitivity → <strong>80%</strong><br>
+            3. Haptic Touch → <strong>Fast</strong> • Low Power Mode → <strong>OFF</strong>
+          </div>
+          <button class="paste-btn" style="width:100%; padding:11px;" onclick="logout()">LOGOUT KEY</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- BOTTOM NAVIGATION -->
+  <div id="bottom-nav" class="bottom-nav hidden">
+    <button class="b-nav-item active" onclick="switchNav('features', this)">🎯<span>FEATURES</span></button>
+    <button class="b-nav-item" onclick="switchNav('guns', this)">🔫<span>GUNS</span></button>
+    <button class="b-nav-item" onclick="switchNav('manage', this)">⚙️<span>MANAGE</span></button>
+  </div>
+
+  <!-- FIREBASE SDK -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import { getFirestore, doc, getDoc, updateDoc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyB1Y2WiDdjYXPB4Z-yKNzitcKeG7SHhEaM",
+      authDomain: "rayanx-panel.firebaseapp.com",
+      projectId: "rayanx-panel",
+      storageBucket: "rayanx-panel.firebasestorage.app",
+      messagingSenderId: "386592667599",
+      appId: "1:386592667599:web:7699b72f43db02d09684ba"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+
+    function getDeviceId() {
+      let id = localStorage.getItem("rx_aim_dev");
+      if (!id) {
+        id = "AIM-" + Math.random().toString(36).substring(2, 10).toUpperCase();
+        localStorage.setItem("rx_aim_dev", id);
+      }
+      return id;
+    }
+
+    window.verifyKey = async function () {
+      const rawKey = document.getElementById("key-input").value.trim().toUpperCase();
+      const errEl = document.getElementById("login-error");
+      const btn = document.getElementById("login-btn");
+      errEl.style.display = "none";
+
+      if (!rawKey) {
+        errEl.textContent = "ENTER YOUR ACCESS KEY FIRST.";
+        errEl.style.display = "block";
+        return;
+      }
+
+      btn.textContent = "VERIFYING KEY...";
+      btn.disabled = true;
+
+      try {
+        const keyRef = doc(db, "vip_keys", rawKey);
+        const snap = await getDoc(keyRef);
+
+        if (!snap.exists()) throw new Error("INVALID ACCESS KEY.");
+        const data = snap.data();
+        if (data.status !== "active") throw new Error("KEY SUSPENDED.");
+        if (data.expiresAt && new Date(data.expiresAt) < new Date()) throw new Error("KEY EXPIRED.");
+
+        const myDev = getDeviceId();
+        if (data.deviceId && data.deviceId !== myDev) throw new Error("KEY LOCKED TO ANOTHER DEVICE.");
+
+        if (!data.deviceId) {
+          await updateDoc(keyRef, { deviceId: myDev, activatedAt: new Date().toISOString() });
+        }
+
+        localStorage.setItem("rx_aim_key", rawKey);
+        document.getElementById("user-key-info").textContent = `Logged in as ${data.customer || "VIP"} • Key: ${rawKey}`;
+        document.getElementById("login-view").classList.add("hidden");
+        document.getElementById("dashboard-view").classList.remove("hidden");
+        document.getElementById("bottom-nav").classList.remove("hidden");
+      } catch (e) {
+        errEl.textContent = e.message;
+        errEl.style.display = "block";
+      } finally {
+        btn.textContent = "UNLOCK";
+        btn.disabled = false;
+      }
+    };
+
+    window.logout = function () {
+      localStorage.removeItem("rx_aim_key");
+      location.reload();
+    };
+
+    window.addEventListener("DOMContentLoaded", () => {
+      recalcSensi();
+      const saved = localStorage.getItem("rx_aim_key");
+      if (saved) {
+        document.getElementById("key-input").value = saved;
+        window.verifyKey();
+      }
+    });
+  </script>
+
+  <script>
+    let skillOffset = 0;
+
+    async function pasteKey() {
+      try {
+        const text = await navigator.clipboard.readText();
+        document.getElementById("key-input").value = text.trim();
+      } catch (e) {
+        alert("Tap the input box and paste your key.");
+      }
+    }
+
+    function pickSkill(btn, offset) {
+      document.querySelectorAll(".chip-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      skillOffset = offset;
+      recalcSensi();
+    }
+
+    function updateAimSlider(val) {
+      document.getElementById("aim-val").textContent = val + "%";
+
+      // Move crosshair on silhouette (90% -> top 24px, 40% -> top 95px)
+      const topPx = Math.round(95 - ((val - 40) / 50) * 71);
+      document.getElementById("crosshair-line").style.top = topPx + "px";
+      document.getElementById("crosshair-box").style.top = topPx + "px";
+
+      document.getElementById("z-head").classList.toggle("active-zone", val >= 80);
+      document.getElementById("z-neck").classList.toggle("active-zone", val >= 62 && val < 80);
+      document.getElementById("z-chest").classList.toggle("active-zone", val < 62);
+
+      recalcSensi();
+    }
+
+    function recalcSensi() {
+      const dev = document.getElementById("device-select").value;
+      const aimPct = parseInt(document.getElementById("aim-slider").value, 10);
+      const aimBoost = Math.round((aimPct - 70) * 0.25);
+
+      let base = { gen: 194, red: 189, s2: 183, s4: 175, btn: "44%", dpi: "Single" };
+      if (dev === "120") base = { gen: 186, red: 180, s2: 173, s4: 166, btn: "46%", dpi: "Refined" };
+      if (dev === "compact") base = { gen: 197, red: 193, s2: 187, s4: 179, btn: "42%", dpi: "Fast" };
+      if (dev === "android") base = { gen: 195, red: 190, s2: 184, s4: 176, btn: "43%", dpi: "560 DPI" };
+
+      const clamp = n => Math.min(200, Math.max(150, n));
+      document.getElementById("out-gen").textContent = clamp(base.gen + aimBoost + skillOffset);
+      document.getElementById("out-red").textContent = clamp(base.red + aimBoost + skillOffset);
+      document.getElementById("out-2x").textContent = clamp(base.s2 + aimBoost);
+      document.getElementById("out-4x").textContent = clamp(base.s4 + aimBoost);
+      document.getElementById("out-btn").textContent = base.btn;
+      document.getElementById("out-dpi").textContent = base.dpi;
+    }
+
+    function copySensi() {
+      const txt = `🔥 RAYAN X AIM PRO SENSI (${document.getElementById("aim-val").textContent})\n• General: ${document.getElementById("out-gen").textContent}\n• Red Dot: ${document.getElementById("out-red").textContent}\n• 2x Scope: ${document.getElementById("out-2x").textContent}\n• 4x Scope: ${document.getElementById("out-4x").textContent}\n• Fire Button: ${document.getElementById("out-btn").textContent}`;
+      navigator.clipboard.writeText(txt).then(() => alert("✅ Calibrated Sensitivity Copied!"));
+    }
+
+    function switchNav(tab, el) {
+      ["features", "guns", "manage"].forEach(t => document.getElementById("tab-" + t).classList.add("hidden"));
+      document.getElementById("tab-" + tab).classList.remove("hidden");
+      document.querySelectorAll(".b-nav-item").forEach(b => b.classList.remove("active"));
+      el.classList.add("active");
+    }
+
+    function downloadProfile() {
+      const mobileconfig = `<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0"><dict><key>PayloadContent</key><array><dict><key>PayloadDescription</key><string>RAYAN X AIM Touch Calibration</string><key>PayloadDisplayName</key><string>RAYAN X AIM PRO</string><key>PayloadIdentifier</key><string>com.rayanx.aim.clip</string><key>PayloadType</key><string>com.apple.webClip.managed</string><key>PayloadUUID</key><string>A1B2C3D4-E5F6-7890-ABCD-1234567890AB</string><key>PayloadVersion</key><integer>1</integer><key>FullScreen</key><true/><key>IsRemovable</key><true/><key>Label</key><string>RAYAN X AIM</string><key>URL</key><string>https://rayansensi.github.io/rayanx-aim/</string></dict></array><key>PayloadDisplayName</key><string>RAYAN X AIM CALIBRATION</string><key>PayloadIdentifier</key><string>com.rayanx.aim.profile</string><key>PayloadType</key><string>Configuration</string><key>PayloadUUID</key><string>F1E2D3C4-B5A6-0987-DCBA-0987654321FE</string><key>PayloadVersion</key><integer>1</integer></dict></plist>`;
+      const blob = new Blob([mobileconfig], { type: "application/x-apple-aspen-config" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "RAYANX_AIM_Calibration.mobileconfig";
+      a.click();
+    }
+  </script>
+</body>
+</html>
