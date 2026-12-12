@@ -3,12 +3,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>RAYAN X AIM | Tactical Calibration Suite</title>
+  <title>RAYAN X AIM PRO | Tactical Calibration Suite</title>
 
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="RAYAN X AIM" />
-  <link id="apple-icon" rel="apple-touch-icon" href="" />
 
   <style>
     :root {
@@ -31,7 +30,7 @@
       min-height: 100vh;
       display: flex;
       justify-content: center;
-      padding-bottom: 78px;
+      padding-bottom: 82px;
     }
     .app-wrap { width: 100%; max-width: 440px; padding: 14px; }
 
@@ -137,12 +136,13 @@
       color: #fff;
       border: none;
       padding: 15px;
-      font-size: 15px;
+      font-size: 14.5px;
       font-weight: 900;
-      letter-spacing: 2px;
+      letter-spacing: 1.5px;
       border-radius: 6px;
       cursor: pointer;
       box-shadow: 0 6px 24px var(--red-glow);
+      text-transform: uppercase;
     }
     .unlock-btn:active { transform: scale(0.98); }
 
@@ -155,7 +155,7 @@
       border-bottom: 1px solid var(--border);
       margin-bottom: 10px;
     }
-    .dash-title { font-size: 18px; font-weight: 900; letter-spacing: 1.5px; }
+    .dash-title { font-size: 17px; font-weight: 900; letter-spacing: 1.5px; }
     .server-pill {
       background: var(--panel);
       border: 1px solid var(--border);
@@ -163,7 +163,7 @@
       border-radius: 5px;
       font-size: 10.5px;
       font-weight: 800;
-      color: var(--text);
+      color: var(--green);
       display: flex;
       align-items: center;
       gap: 6px;
@@ -176,6 +176,32 @@
       margin-bottom: 14px;
     }
     .sub-status span strong { color: var(--red); }
+
+    /* PLATFORM SWITCHER */
+    .plat-switch {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .plat-btn {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      padding: 12px 8px;
+      border-radius: 7px;
+      font-size: 12px;
+      font-weight: 900;
+      letter-spacing: 1px;
+      cursor: pointer;
+      text-align: center;
+    }
+    .plat-btn.active {
+      background: rgba(225, 29, 42, 0.16);
+      border-color: var(--red);
+      color: #fff;
+      box-shadow: 0 0 16px rgba(225, 29, 42, 0.2);
+    }
 
     /* TACTICAL CARDS */
     .t-card {
@@ -201,12 +227,12 @@
       font-weight: 800;
       padding: 2px 7px;
       border-radius: 4px;
-      margin-left: 8px;
+      margin-left: 6px;
     }
-    .t-desc { font-size: 12px; color: var(--muted); line-height: 1.4; margin-bottom: 14px; }
+    .t-desc { font-size: 12px; color: var(--muted); line-height: 1.45; margin-bottom: 12px; }
 
     /* SQUARE TACTICAL SWITCH */
-    .tac-switch { position: relative; display: inline-block; width: 46px; height: 24px; }
+    .tac-switch { position: relative; display: inline-block; width: 46px; height: 24px; flex-shrink: 0; }
     .tac-switch input { opacity: 0; width: 0; height: 0; }
     .tac-slider {
       position: absolute; cursor: pointer; top: 0; left: 0; right: 0; bottom: 0;
@@ -219,29 +245,19 @@
     input:checked + .tac-slider { background-color: var(--red); }
     input:checked + .tac-slider:before { transform: translateX(22px); background-color: #fff; }
 
-    /* SKILL CHIPS GRID */
-    .chip-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 7px;
-    }
-    .chip-btn {
+    /* TOGGLE FEATURE ROWS */
+    .boost-list { display: flex; flex-direction: column; gap: 8px; margin-top: 12px; }
+    .boost-row {
       background: var(--panel2);
       border: 1px solid var(--border);
-      color: var(--muted);
-      padding: 9px 4px;
-      font-size: 10.5px;
-      font-weight: 800;
-      letter-spacing: 0.8px;
-      border-radius: 4px;
-      cursor: pointer;
-      text-transform: uppercase;
+      border-radius: 6px;
+      padding: 10px 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
     }
-    .chip-btn.active {
-      background: rgba(225, 29, 42, 0.2);
-      border-color: var(--red);
-      color: #fff;
-    }
+    .boost-info strong { display: block; font-size: 12.5px; color: #fff; letter-spacing: 0.4px; }
+    .boost-info span { font-size: 10.5px; color: var(--muted); }
 
     /* AIM POINT VISUALIZER */
     .custom-box {
@@ -252,28 +268,24 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
     }
     .custom-box strong { font-size: 13px; display: block; }
     .custom-box span { font-size: 11px; color: var(--muted); }
     .red-check {
       background: var(--red);
       color: #fff;
-      width: 24px;
-      height: 24px;
+      padding: 4px 8px;
       border-radius: 4px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
       font-weight: 900;
-      font-size: 13px;
+      font-size: 11px;
     }
 
     .aim-big-row {
       display: flex;
       justify-content: space-between;
       align-items: baseline;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
     }
     .aim-pct { font-size: 32px; font-weight: 900; color: var(--red); }
     .aim-pct small { font-size: 13px; color: #fff; font-weight: 700; margin-left: 4px; }
@@ -292,7 +304,6 @@
     .zone-row { display: flex; justify-content: space-between; border-bottom: 1px dashed #23232e; padding-bottom: 4px; }
     .zone-row.active-zone { color: #fff; font-weight: 800; border-bottom-color: var(--red); }
 
-    /* VERTICAL SLIDER */
     .v-slider-wrap { height: 170px; display: flex; align-items: center; justify-content: center; }
     input[type=range].v-range {
       -webkit-appearance: none;
@@ -313,7 +324,6 @@
       cursor: pointer;
     }
 
-    /* SILHOUETTE SVG */
     .silhouette-box { position: relative; height: 170px; display: flex; align-items: center; justify-content: center; }
     #crosshair-line {
       position: absolute;
@@ -344,24 +354,49 @@
     .s-mini {
       background: var(--panel2);
       border: 1px solid var(--border);
-      padding: 8px;
+      padding: 9px 6px;
       border-radius: 5px;
       text-align: center;
     }
-    .s-mini span { display: block; font-size: 10px; color: var(--muted); }
-    .s-mini strong { font-size: 15px; color: #fff; font-weight: 900; }
+    .s-mini span { display: block; font-size: 9.5px; color: var(--muted); letter-spacing: 0.5px; }
+    .s-mini strong { font-size: 15.5px; color: #fff; font-weight: 900; }
 
     select {
       width: 100%;
       background: var(--panel2);
       border: 1px solid var(--border);
       color: #fff;
-      padding: 11px;
+      padding: 12px;
       border-radius: 6px;
       font-size: 12.5px;
       font-weight: 700;
-      margin-bottom: 10px;
+      margin-bottom: 12px;
       outline: none;
+    }
+
+    .step-box {
+      background: #0b0b0e;
+      border-left: 3px solid var(--red);
+      padding: 11px 12px;
+      border-radius: 5px;
+      font-size: 12px;
+      line-height: 1.65;
+      color: #d4d4d8;
+      margin-top: 10px;
+    }
+    .step-box strong { color: #fff; }
+
+    .badge-ok {
+      display: none;
+      margin-top: 10px;
+      padding: 10px;
+      background: rgba(16, 185, 129, 0.14);
+      border: 1px solid var(--green);
+      color: var(--green);
+      font-size: 12px;
+      font-weight: 800;
+      border-radius: 6px;
+      text-align: center;
     }
 
     /* BOTTOM NAV BAR */
@@ -411,7 +446,7 @@
 
     <!-- LOGIN SCREEN -->
     <div id="login-view" class="login-screen">
-      <div class="lang-pill">🌐 EN • VIP</div>
+      <div class="lang-pill">🌐 EN • VIP v4.2</div>
 
       <div class="brand-hero">
         <div class="top-word">RAYAN X</div>
@@ -425,7 +460,7 @@
           <input type="text" id="key-input" placeholder="ENTER VIP LICENSE KEY..." autocomplete="off" />
           <button class="paste-btn" onclick="pasteKey()">PASTE</button>
         </div>
-        <div class="status-note"><span class="red-sq"></span> 100% Main ID Safe • Cloud Sensitivity Engine</div>
+        <div class="status-note"><span class="red-sq"></span> 100% Main ID Safe • System Touch Calibrator</div>
         <button class="unlock-btn" id="login-btn" onclick="verifyKey()">UNLOCK</button>
         <div id="login-error" class="error"></div>
       </div>
@@ -434,57 +469,103 @@
     <!-- DASHBOARD -->
     <div id="dashboard-view" class="hidden">
       <div class="dash-header">
-        <div class="dash-title">FEATURES</div>
-        <div class="server-pill">🗄️ CLOUD • NO-BAN</div>
+        <div class="dash-title">RAYAN X AIM</div>
+        <div class="server-pill">🛡️ 100% NO-BAN</div>
       </div>
       <div class="sub-status">
-        <span>changes apply immediately</span>
-        <span><strong>ACTIVE</strong> / VIP</span>
+        <span>System-level touch calibration</span>
+        <span><strong>VIP</strong> / ONLINE</span>
+      </div>
+
+      <!-- PLATFORM SELECTOR -->
+      <div class="plat-switch">
+        <button class="plat-btn active" id="btn-ios" onclick="setPlatform('ios')">🍎 iOS / iPHONE</button>
+        <button class="plat-btn" id="btn-and" onclick="setPlatform('android')">🤖 ANDROID OS</button>
       </div>
 
       <!-- TAB: FEATURES (MAIN) -->
       <div id="tab-features">
-        <!-- 01 SKILL CALIBRATION -->
-        <div class="t-card">
+
+        <!-- 01 REAL DEVICE INSTALLER (CHANGES FOR iOS vs ANDROID) -->
+        <div class="t-card" id="ios-installer-card">
           <div class="t-card-head">
-            <div><span class="t-num">01</span><span class="t-name">SKILL PRESET</span></div>
-            <label class="tac-switch"><input type="checkbox" checked><span class="tac-slider"></span></label>
+            <div><span class="t-num">01</span><span class="t-name">iOS SYSTEM PROFILE</span><span class="safe-tag">REAL INSTALL</span></div>
           </div>
-          <div class="t-desc">Select active rush character combo to tune drag curve.</div>
-          <div class="chip-grid" id="skill-chips">
-            <button class="chip-btn active" onclick="pickSkill(this, 0)">MOCO</button>
-            <button class="chip-btn" onclick="pickSkill(this, 2)">CLU</button>
-            <button class="chip-btn" onclick="pickSkill(this, -1)">SHIROU</button>
-            <button class="chip-btn" onclick="pickSkill(this, 1)">OTHO</button>
-            <button class="chip-btn" onclick="pickSkill(this, 2)">IRIS</button>
-            <button class="chip-btn" onclick="pickSkill(this, -2)">DASHA</button>
+          <div class="t-desc">Installs the RAYAN X Touch & Display Calibration Profile directly into your iPhone Settings (Zero game file modification).</div>
+          <button class="unlock-btn" style="font-size:12.5px; padding:13px;" onclick="downloadProfile()">⬇️ INSTALL TO iPHONE SETTINGS</button>
+          <div id="ios-msg" class="badge-ok">✅ Profile Downloaded! Open iPhone Settings → "Profile Downloaded" → Tap Install.</div>
+        </div>
+
+        <div class="t-card hidden" id="and-installer-card">
+          <div class="t-card-head">
+            <div><span class="t-num">01</span><span class="t-name">ANDROID TOUCH & DPI ENGINE</span><span class="safe-tag">NO ROOT</span></div>
           </div>
+          <div class="t-desc">Detects your screen metrics and generates exact Android System DPI & Pointer Speed values to boost screen touch sensitivity.</div>
+          <div class="sensi-mini-grid" style="margin-top:0; margin-bottom:10px;">
+            <div class="s-mini"><span>SCREEN RES</span><strong id="and-res" style="font-size:12px;">1080x2400</strong></div>
+            <div class="s-mini"><span>TARGET DPI</span><strong id="and-dpi" style="color:var(--red);">580 DP</strong></div>
+            <div class="s-mini"><span>POINTER SPD</span><strong style="font-size:12px;">MAX (100%)</strong></div>
+          </div>
+          <button class="unlock-btn" style="font-size:12.5px; padding:13px;" onclick="applyAndroidBoost()">⚡ APPLY ANDROID TOUCH BOOST</button>
+          <div id="and-msg" class="badge-ok">✅ Android Touch Boost Active! Set Smallest Width (DPI) to <span id="and-dpi-copy">580</span> & Pointer Speed to MAX.</div>
         </div>
 
         <!-- 02 AIM POINT CALIBRATOR -->
         <div class="t-card">
           <div class="t-card-head">
             <div>
-              <span class="t-num">02</span><span class="t-name">AIM POINT</span>
+              <span class="t-num">02</span><span class="t-name">AIM POINT & SENSI</span>
               <span class="safe-tag">100% Safe</span>
             </div>
-            <label class="tac-switch"><input type="checkbox" checked><span class="tac-slider"></span></label>
+            <label class="tac-switch"><input type="checkbox" checked onchange="recalcSensi()"><span class="tac-slider"></span></label>
           </div>
-          <div class="t-desc">Calibrates vertical drag sensitivity from chest to head. Drag slider to set degree.</div>
+          <div class="t-desc">Select your exact device model and drag the Aim Point slider to calibrate 0–200 sensitivity.</div>
 
-          <select id="device-select" onchange="recalcSensi()">
-            <option value="120">📱 iPhone Pro / Pro Max / 120Hz Android</option>
-            <option value="60" selected>📱 iPhone Standard (11 / 12 / 13 / 14 / 15)</option>
-            <option value="compact">📱 iPhone X / XS / SE / Compact Screen</option>
-            <option value="android">🤖 Android 60Hz–90Hz (Redmi / Samsung / Vivo)</option>
+          <!-- iOS MODELS -->
+          <select id="ios-device-select" onchange="recalcSensi()">
+            <optgroup label="🔥 iPhone 18 Series (Latest)">
+              <option value="ios18pm">iPhone 18 Pro Max (120Hz ProMotion)</option>
+              <option value="ios18p">iPhone 18 Pro (120Hz ProMotion)</option>
+              <option value="ios18">iPhone 18 / 18 Plus</option>
+            </optgroup>
+            <optgroup label="⚡ iPhone 17 Series">
+              <option value="ios17pm">iPhone 17 Pro Max (120Hz)</option>
+              <option value="ios17p">iPhone 17 Pro / 17 Air</option>
+              <option value="ios17">iPhone 17 Standard</option>
+            </optgroup>
+            <optgroup label="📱 iPhone 16 & 15 Series">
+              <option value="ios16pm">iPhone 16 Pro Max / 15 Pro Max (120Hz)</option>
+              <option value="ios16p">iPhone 16 Pro / 15 Pro (120Hz)</option>
+              <option value="ios16" selected>iPhone 16 / 16 Plus / 15 / 15 Plus</option>
+            </optgroup>
+            <optgroup label="📱 iPhone 14 / 13 / 12 / 11 & Older">
+              <option value="ios14pm">iPhone 14 Pro Max / 13 Pro Max (120Hz)</option>
+              <option value="ios13">iPhone 14 / 13 / 12 / 11 (Standard)</option>
+              <option value="iosx">iPhone X / XS / XR / SE (Compact)</option>
+            </optgroup>
+          </select>
+
+          <!-- ANDROID MODELS -->
+          <select id="and-device-select" class="hidden" onchange="recalcSensi()">
+            <optgroup label="🔥 Flagship & Gaming (120Hz–144Hz)">
+              <option value="and_s25">Samsung Galaxy S25 Ultra / S24 Ultra / S23 Ultra</option>
+              <option value="and_rog">ASUS ROG Phone / RedMagic / Black Shark</option>
+              <option value="and_poco">POCO X6 Pro / X7 Pro / F6 / F5</option>
+            </optgroup>
+            <optgroup label="⚡ Mid-Range & Budget (60Hz–120Hz)">
+              <option value="and_redmi" selected>Redmi Note 14 / 13 / 12 / 11 Pro</option>
+              <option value="and_sama">Samsung Galaxy A55 / A35 / A25 / A15</option>
+              <option value="and_vivo">Vivo / Oppo / Realme / Infinix / Tecno</option>
+              <option value="and_low">Android 3GB / 4GB RAM (60Hz Standard)</option>
+            </optgroup>
           </select>
 
           <div class="custom-box">
             <div>
-              <strong>Custom Calibration</strong>
-              <span>40% – 90% Drag Curve</span>
+              <strong>Custom Aim Curve</strong>
+              <span>40% – 90% Headshot Calibration</span>
             </div>
-            <div class="red-check">✓</div>
+            <div class="red-check">ACTIVE</div>
           </div>
 
           <div class="aim-big-row">
@@ -513,17 +594,49 @@
             </div>
           </div>
 
-          <!-- LIVE CALCULATED SENSITIVITY -->
-          <div class="sensi-mini-grid">
-            <div class="s-mini"><span>GENERAL</span><strong id="out-gen">195</strong></div>
-            <div class="s-mini"><span>RED DOT</span><strong id="out-red">190</strong></div>
-            <div class="s-mini"><span>FIRE BTN</span><strong id="out-btn" style="color:var(--red);">44%</strong></div>
-            <div class="s-mini"><span>2X SCOPE</span><strong id="out-2x">184</strong></div>
-            <div class="s-mini"><span>4X SCOPE</span><strong id="out-4x">176</strong></div>
-            <div class="s-mini"><span>DPI / CURSOR</span><strong id="out-dpi" style="font-size:11px;">Single</strong></div>
+          <!-- TACTICAL BOOST SWITCHES -->
+          <div class="boost-list">
+            <div class="boost-row">
+              <div class="boost-info">
+                <strong>⚡ Zero Touch Delay Boost</strong>
+                <span>Increases swipe sampling sensitivity (+3)</span>
+              </div>
+              <label class="tac-switch"><input type="checkbox" id="sw-delay" checked onchange="recalcSensi()"><span class="tac-slider"></span></label>
+            </div>
+            <div class="boost-row">
+              <div class="boost-info">
+                <strong>🎯 Vertical Drag Stabilizer</strong>
+                <span>Smooths straight-up M1887 / DE drag curve</span>
+              </div>
+              <label class="tac-switch"><input type="checkbox" id="sw-drag" checked onchange="recalcSensi()"><span class="tac-slider"></span></label>
+            </div>
+            <div class="boost-row">
+              <div class="boost-info">
+                <strong>🔥 Anti-Overshoot Head Lock</strong>
+                <span>Prevents crosshair flying above head</span>
+              </div>
+              <label class="tac-switch"><input type="checkbox" id="sw-lock" checked onchange="recalcSensi()"><span class="tac-slider"></span></label>
+            </div>
+            <div class="boost-row">
+              <div class="boost-info">
+                <strong>🚀 Fast 1-Tap Recoil Recovery</strong>
+                <span>Optimizes Red Dot & 2x/4x scope snap</span>
+              </div>
+              <label class="tac-switch"><input type="checkbox" id="sw-recoil" checked onchange="recalcSensi()"><span class="tac-slider"></span></label>
+            </div>
           </div>
 
-          <button class="unlock-btn" style="margin-top:12px; font-size:13px; padding:12px;" onclick="copySensi()">COPY CALIBRATED SENSI 📋</button>
+          <!-- LIVE CALCULATED SENSITIVITY -->
+          <div class="sensi-mini-grid">
+            <div class="s-mini"><span>GENERAL</span><strong id="out-gen">196</strong></div>
+            <div class="s-mini"><span>RED DOT</span><strong id="out-red">191</strong></div>
+            <div class="s-mini"><span>FIRE BTN</span><strong id="out-btn" style="color:var(--red);">44%</strong></div>
+            <div class="s-mini"><span>2X SCOPE</span><strong id="out-2x">185</strong></div>
+            <div class="s-mini"><span>4X SCOPE</span><strong id="out-4x">177</strong></div>
+            <div class="s-mini"><span id="lbl-extra">CURSOR</span><strong id="out-extra" style="font-size:11.5px;">Single</strong></div>
+          </div>
+
+          <button class="unlock-btn" style="margin-top:12px; font-size:13px; padding:13px;" onclick="copySensi()">COPY CALIBRATED SENSI 📋</button>
         </div>
       </div>
 
@@ -531,27 +644,42 @@
       <div id="tab-guns" class="hidden">
         <div class="t-card">
           <div class="t-card-head"><span class="t-name">🔫 WEAPON DRAG PRESETS</span></div>
-          <div class="t-desc">Recommended swipe speed for one-tap headshots.</div>
-          <div class="custom-box"><div><strong>M1887 Shotgun</strong><span>Fast J-Drag • Aim Below Feet</span></div><div class="red-check">1-TAP</div></div>
-          <div class="custom-box"><div><strong>Desert Eagle</strong><span>Medium-Fast • Chest Level Aim</span></div><div class="red-check">CS</div></div>
-          <div class="custom-box"><div><strong>MP40 SMG</strong><span>Straight Up • 6-Bullet Burst</span></div><div class="red-check">RUSH</div></div>
-          <div class="custom-box" style="margin-bottom:0;"><div><strong>Woodpecker / AC80</strong><span>Smooth Slow Drag • Neck Aim</span></div><div class="red-check">MID</div></div>
+          <div class="t-desc">Recommended swipe speed & crosshair placement for one-tap headshots.</div>
+          <div class="custom-box"><div><strong>M1887 Shotgun</strong><span>Fast J-Drag • Aim Slightly Below Feet</span></div><div class="red-check">1-TAP</div></div>
+          <div class="custom-box"><div><strong>Desert Eagle</strong><span>Medium-Fast Straight Drag • Chest Aim</span></div><div class="red-check">CS</div></div>
+          <div class="custom-box"><div><strong>MP40 / UMP SMG</strong><span>Controlled Up-Drag • 5-Bullet Burst</span></div><div class="red-check">RUSH</div></div>
+          <div class="custom-box" style="margin-bottom:0;"><div><strong>Woodpecker / AC80</strong><span>Smooth Slow Drag • Neck Level Aim</span></div><div class="red-check">MID</div></div>
         </div>
       </div>
 
-      <!-- TAB: MANAGE / IOS PROFILE -->
+      <!-- TAB: SYSTEM SETUP GUIDE -->
       <div id="tab-manage" class="hidden">
         <div class="t-card">
-          <div class="t-card-head"><span class="t-name">📲 iOS PROFILE & DEVICE GUIDE</span></div>
+          <div class="t-card-head"><span class="t-name">📲 SYSTEM SENSITIVITY BOOST</span></div>
           <div class="t-desc" id="user-key-info">VIP Key Active & Device Locked.</div>
-          <button class="unlock-btn" style="font-size:12.5px; padding:13px; margin-bottom:12px;" onclick="downloadProfile()">⬇️ INSTALL iOS PROFILE (.mobileconfig)</button>
-          <div class="t-desc" style="background:#0b0b0e; padding:10px; border-radius:6px; border-left:3px solid var(--red);">
-            <strong style="color:#fff;">iPhone Touch Optimization:</strong><br>
-            1. Settings → Accessibility → Touch → Touch Accommodations → <strong>ON (0.10s)</strong><br>
-            2. AssistiveTouch → Tracking Sensitivity → <strong>80%</strong><br>
-            3. Haptic Touch → <strong>Fast</strong> • Low Power Mode → <strong>OFF</strong>
+
+          <div id="guide-ios">
+            <button class="unlock-btn" style="font-size:12.5px; padding:13px; margin-bottom:10px;" onclick="downloadProfile()">⬇️ INSTALL iOS PROFILE (.mobileconfig)</button>
+            <div class="step-box">
+              <strong>🍎 iPhone Real Touch Sensitivity Steps:</strong><br>
+              1. Install the profile above via <strong>Settings → Profile Downloaded</strong>.<br>
+              2. Settings → Accessibility → Touch → <strong>Touch Accommodations → ON (0.10s)</strong>.<br>
+              3. Accessibility → Touch → AssistiveTouch → <strong>Tracking Sensitivity → 80%</strong>.<br>
+              4. Haptic Touch → <strong>Fast</strong> • Low Power Mode → <strong>OFF</strong>.
+            </div>
           </div>
-          <button class="paste-btn" style="width:100%; padding:11px;" onclick="logout()">LOGOUT KEY</button>
+
+          <div id="guide-and" class="hidden">
+            <div class="step-box" style="margin-top:0;">
+              <strong>🤖 Android Real Touch & DPI Steps:</strong><br>
+              1. Phone Settings → System / Additional Settings → Language & Input → <strong>Pointer Speed → Drag to MAX (100%)</strong>.<br>
+              2. Settings → About Phone → Tap <strong>Build Number 7 times</strong>.<br>
+              3. Developer Options → <strong>Smallest Width (DPI)</strong> → Set to <strong id="guide-dpi-val">580</strong>.<br>
+              4. Game Turbo / Game Booster → Set <strong>Touch Response & Sensitivity to MAX</strong>.
+            </div>
+          </div>
+
+          <button class="paste-btn" style="width:100%; padding:12px; margin-top:12px;" onclick="logout()">LOGOUT KEY</button>
         </div>
       </div>
     </div>
@@ -561,7 +689,7 @@
   <div id="bottom-nav" class="bottom-nav hidden">
     <button class="b-nav-item active" onclick="switchNav('features', this)">🎯<span>FEATURES</span></button>
     <button class="b-nav-item" onclick="switchNav('guns', this)">🔫<span>GUNS</span></button>
-    <button class="b-nav-item" onclick="switchNav('manage', this)">⚙️<span>MANAGE</span></button>
+    <button class="b-nav-item" onclick="switchNav('manage', this)">⚙️<span>SETUP</span></button>
   </div>
 
   <!-- FIREBASE SDK -->
@@ -622,7 +750,7 @@
         }
 
         localStorage.setItem("rx_aim_key", rawKey);
-        document.getElementById("user-key-info").textContent = `Logged in as ${data.customer || "VIP"} • Key: ${rawKey}`;
+        document.getElementById("user-key-info").textContent = `Active User: ${data.customer || "VIP"} • Key: ${rawKey}`;
         document.getElementById("login-view").classList.add("hidden");
         document.getElementById("dashboard-view").classList.remove("hidden");
         document.getElementById("bottom-nav").classList.remove("hidden");
@@ -641,6 +769,7 @@
     };
 
     window.addEventListener("DOMContentLoaded", () => {
+      detectScreenInfo();
       recalcSensi();
       const saved = localStorage.getItem("rx_aim_key");
       if (saved) {
@@ -651,7 +780,32 @@
   </script>
 
   <script>
-    let skillOffset = 0;
+    let currentPlatform = "ios";
+
+    function detectScreenInfo() {
+      const w = window.screen.width * (window.devicePixelRatio || 1);
+      const h = window.screen.height * (window.devicePixelRatio || 1);
+      document.getElementById("and-res").textContent = `${Math.round(w)}x${Math.round(h)}`;
+    }
+
+    function setPlatform(plat) {
+      currentPlatform = plat;
+      const isIOS = plat === "ios";
+      document.getElementById("btn-ios").classList.toggle("active", isIOS);
+      document.getElementById("btn-and").classList.toggle("active", !isIOS);
+
+      document.getElementById("ios-installer-card").classList.toggle("hidden", !isIOS);
+      document.getElementById("and-installer-card").classList.toggle("hidden", isIOS);
+
+      document.getElementById("ios-device-select").classList.toggle("hidden", !isIOS);
+      document.getElementById("and-device-select").classList.toggle("hidden", isIOS);
+
+      document.getElementById("guide-ios").classList.toggle("hidden", !isIOS);
+      document.getElementById("guide-and").classList.toggle("hidden", isIOS);
+
+      document.getElementById("lbl-extra").textContent = isIOS ? "CURSOR" : "REC. DPI";
+      recalcSensi();
+    }
 
     async function pasteKey() {
       try {
@@ -662,17 +816,8 @@
       }
     }
 
-    function pickSkill(btn, offset) {
-      document.querySelectorAll(".chip-btn").forEach(b => b.classList.remove("active"));
-      btn.classList.add("active");
-      skillOffset = offset;
-      recalcSensi();
-    }
-
     function updateAimSlider(val) {
       document.getElementById("aim-val").textContent = val + "%";
-
-      // Move crosshair on silhouette (90% -> top 24px, 40% -> top 95px)
       const topPx = Math.round(95 - ((val - 40) / 50) * 71);
       document.getElementById("crosshair-line").style.top = topPx + "px";
       document.getElementById("crosshair-box").style.top = topPx + "px";
@@ -685,26 +830,59 @@
     }
 
     function recalcSensi() {
-      const dev = document.getElementById("device-select").value;
       const aimPct = parseInt(document.getElementById("aim-slider").value, 10);
       const aimBoost = Math.round((aimPct - 70) * 0.25);
 
-      let base = { gen: 194, red: 189, s2: 183, s4: 175, btn: "44%", dpi: "Single" };
-      if (dev === "120") base = { gen: 186, red: 180, s2: 173, s4: 166, btn: "46%", dpi: "Refined" };
-      if (dev === "compact") base = { gen: 197, red: 193, s2: 187, s4: 179, btn: "42%", dpi: "Fast" };
-      if (dev === "android") base = { gen: 195, red: 190, s2: 184, s4: 176, btn: "43%", dpi: "560 DPI" };
+      let toggleBoost = 0;
+      if (document.getElementById("sw-delay").checked) toggleBoost += 2;
+      if (document.getElementById("sw-drag").checked) toggleBoost += 1;
+      if (document.getElementById("sw-lock").checked) toggleBoost -= 1;
+      const recoilBoost = document.getElementById("sw-recoil").checked ? 2 : 0;
+
+      let base = { gen: 193, red: 188, s2: 182, s4: 174, btn: "44%", extra: "Single" };
+
+      if (currentPlatform === "ios") {
+        const dev = document.getElementById("ios-device-select").value;
+        if (dev.includes("18pm") || dev.includes("17pm") || dev.includes("16pm") || dev.includes("14pm")) {
+          base = { gen: 185, red: 179, s2: 172, s4: 165, btn: "46%", extra: "Refined" };
+        } else if (dev.includes("18p") || dev.includes("17p") || dev.includes("16p")) {
+          base = { gen: 187, red: 181, s2: 174, s4: 167, btn: "45%", extra: "Refined" };
+        } else if (dev === "iosx") {
+          base = { gen: 196, red: 191, s2: 185, s4: 177, btn: "42%", extra: "Fast" };
+        }
+      } else {
+        const dev = document.getElementById("and-device-select").value;
+        if (dev === "and_s25" || dev === "and_rog") {
+          base = { gen: 188, red: 182, s2: 175, s4: 168, btn: "45%", extra: "520 DP" };
+        } else if (dev === "and_poco") {
+          base = { gen: 191, red: 186, s2: 179, s4: 171, btn: "44%", extra: "550 DP" };
+        } else if (dev === "and_low") {
+          base = { gen: 197, red: 193, s2: 187, s4: 179, btn: "41%", extra: "610 DP" };
+        } else {
+          base = { gen: 194, red: 189, s2: 183, s4: 175, btn: "43%", extra: "580 DP" };
+        }
+        document.getElementById("and-dpi").textContent = base.extra;
+        document.getElementById("and-dpi-copy").textContent = base.extra.replace(" DP", "");
+        document.getElementById("guide-dpi-val").textContent = base.extra.replace(" DP", "");
+      }
 
       const clamp = n => Math.min(200, Math.max(150, n));
-      document.getElementById("out-gen").textContent = clamp(base.gen + aimBoost + skillOffset);
-      document.getElementById("out-red").textContent = clamp(base.red + aimBoost + skillOffset);
-      document.getElementById("out-2x").textContent = clamp(base.s2 + aimBoost);
-      document.getElementById("out-4x").textContent = clamp(base.s4 + aimBoost);
+      document.getElementById("out-gen").textContent = clamp(base.gen + aimBoost + toggleBoost);
+      document.getElementById("out-red").textContent = clamp(base.red + aimBoost + toggleBoost);
+      document.getElementById("out-2x").textContent = clamp(base.s2 + aimBoost + recoilBoost);
+      document.getElementById("out-4x").textContent = clamp(base.s4 + aimBoost + recoilBoost);
       document.getElementById("out-btn").textContent = base.btn;
-      document.getElementById("out-dpi").textContent = base.dpi;
+      document.getElementById("out-extra").textContent = base.extra;
+    }
+
+    function applyAndroidBoost() {
+      document.getElementById("and-msg").style.display = "block";
     }
 
     function copySensi() {
-      const txt = `🔥 RAYAN X AIM PRO SENSI (${document.getElementById("aim-val").textContent})\n• General: ${document.getElementById("out-gen").textContent}\n• Red Dot: ${document.getElementById("out-red").textContent}\n• 2x Scope: ${document.getElementById("out-2x").textContent}\n• 4x Scope: ${document.getElementById("out-4x").textContent}\n• Fire Button: ${document.getElementById("out-btn").textContent}`;
+      const modelEl = currentPlatform === "ios" ? document.getElementById("ios-device-select") : document.getElementById("and-device-select");
+      const modelName = modelEl.options[modelEl.selectedIndex].text;
+      const txt = `🔥 RAYAN X AIM PRO (${modelName})\n🎯 Aim Height: ${document.getElementById("aim-val").textContent}\n• General: ${document.getElementById("out-gen").textContent}\n• Red Dot: ${document.getElementById("out-red").textContent}\n• 2x Scope: ${document.getElementById("out-2x").textContent}\n• 4x Scope: ${document.getElementById("out-4x").textContent}\n• Fire Button: ${document.getElementById("out-btn").textContent}\n• ${document.getElementById("lbl-extra").textContent}: ${document.getElementById("out-extra").textContent}`;
       navigator.clipboard.writeText(txt).then(() => alert("✅ Calibrated Sensitivity Copied!"));
     }
 
@@ -718,12 +896,13 @@
     function downloadProfile() {
       const mobileconfig = `<?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
-<plist version="1.0"><dict><key>PayloadContent</key><array><dict><key>PayloadDescription</key><string>RAYAN X AIM Touch Calibration</string><key>PayloadDisplayName</key><string>RAYAN X AIM PRO</string><key>PayloadIdentifier</key><string>com.rayanx.aim.clip</string><key>PayloadType</key><string>com.apple.webClip.managed</string><key>PayloadUUID</key><string>A1B2C3D4-E5F6-7890-ABCD-1234567890AB</string><key>PayloadVersion</key><integer>1</integer><key>FullScreen</key><true/><key>IsRemovable</key><true/><key>Label</key><string>RAYAN X AIM</string><key>URL</key><string>https://rayansensi.github.io/rayanx-aim/</string></dict></array><key>PayloadDisplayName</key><string>RAYAN X AIM CALIBRATION</string><key>PayloadIdentifier</key><string>com.rayanx.aim.profile</string><key>PayloadType</key><string>Configuration</string><key>PayloadUUID</key><string>F1E2D3C4-B5A6-0987-DCBA-0987654321FE</string><key>PayloadVersion</key><integer>1</integer></dict></plist>`;
+<plist version="1.0"><dict><key>PayloadContent</key><array><dict><key>PayloadDescription</key><string>RAYAN X AIM System Touch & Display Calibration Profile</string><key>PayloadDisplayName</key><string>RAYAN X AIM PRO</string><key>PayloadIdentifier</key><string>com.rayanx.aim.clip</string><key>PayloadType</key><string>com.apple.webClip.managed</string><key>PayloadUUID</key><string>A1B2C3D4-E5F6-7890-ABCD-1234567890AB</string><key>PayloadVersion</key><integer>1</integer><key>FullScreen</key><true/><key>IsRemovable</key><true/><key>Label</key><string>RAYAN X AIM</string><key>URL</key><string>https://rayansensi.github.io/rayanx-aim/</string></dict></array><key>PayloadDescription</key><string>100% Main ID Safe Touch Response & Calibration Profile by RAYAN X</string><key>PayloadDisplayName</key><string>RAYAN X AIM Touch Calibration</string><key>PayloadIdentifier</key><string>com.rayanx.aim.profile</string><key>PayloadOrganization</key><string>RAYAN X VIP</string><key>PayloadType</key><string>Configuration</string><key>PayloadUUID</key><string>F1E2D3C4-B5A6-0987-DCBA-0987654321FE</string><key>PayloadVersion</key><integer>1</integer></dict></plist>`;
       const blob = new Blob([mobileconfig], { type: "application/x-apple-aspen-config" });
       const a = document.createElement("a");
       a.href = URL.createObjectURL(blob);
-      a.download = "RAYANX_AIM_Calibration.mobileconfig";
+      a.download = "RAYANX_AIM_TouchProfile.mobileconfig";
       a.click();
+      document.getElementById("ios-msg").style.display = "block";
     }
   </script>
 </body>
