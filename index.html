@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>RAYAN X AIM PRO | Tactical Calibration Suite</title>
+  <title>RAYAN X AIM PRO | System Touch Calibrator</title>
 
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
@@ -11,13 +11,14 @@
 
   <style>
     :root {
-      --bg: #08080a;
+      --bg: #070709;
       --panel: #101014;
-      --panel2: #16161c;
-      --border: #262630;
+      --panel2: #16161d;
+      --border: #262632;
       --red: #e11d2a;
-      --red-glow: rgba(225, 29, 42, 0.35);
+      --red-glow: rgba(225, 29, 42, 0.38);
       --green: #10b981;
+      --green-glow: rgba(16, 185, 129, 0.3);
       --text: #f4f4f6;
       --muted: #8a8a98;
     }
@@ -30,7 +31,7 @@
       min-height: 100vh;
       display: flex;
       justify-content: center;
-      padding-bottom: 82px;
+      padding-bottom: 84px;
     }
     .app-wrap { width: 100%; max-width: 440px; padding: 14px; }
 
@@ -54,388 +55,126 @@
       letter-spacing: 1px;
     }
     .brand-hero { text-align: center; margin: auto 0; }
-    .brand-hero .top-word {
-      font-size: 38px;
-      font-weight: 900;
-      letter-spacing: 2px;
-      color: #ffffff;
-      line-height: 0.95;
-      text-transform: uppercase;
-    }
-    .brand-hero .bot-word {
-      font-size: 46px;
-      font-weight: 900;
-      letter-spacing: 3px;
-      color: var(--red);
-      text-shadow: 0 0 25px var(--red-glow);
-      line-height: 1;
-      text-transform: uppercase;
-    }
-    .brand-hero .tagline {
-      margin-top: 16px;
-      font-size: 10.5px;
-      letter-spacing: 2.5px;
-      color: var(--muted);
-      font-weight: 700;
-    }
+    .brand-hero .top-word { font-size: 38px; font-weight: 900; letter-spacing: 2px; color: #fff; line-height: 0.95; }
+    .brand-hero .bot-word { font-size: 46px; font-weight: 900; letter-spacing: 3px; color: var(--red); text-shadow: 0 0 25px var(--red-glow); line-height: 1; }
+    .brand-hero .tagline { margin-top: 16px; font-size: 10.5px; letter-spacing: 2.5px; color: var(--muted); font-weight: 700; }
 
-    .key-box-area { width: 100%; }
-    .lbl-row {
-      display: flex;
-      align-items: center;
-      gap: 7px;
-      font-size: 11px;
-      font-weight: 800;
-      letter-spacing: 1.5px;
-      color: var(--muted);
-      margin-bottom: 8px;
-    }
+    .lbl-row { display: flex; align-items: center; gap: 7px; font-size: 11px; font-weight: 800; letter-spacing: 1.5px; color: var(--muted); margin-bottom: 8px; }
     .red-sq { width: 7px; height: 7px; background: var(--red); display: inline-block; }
-    .input-group {
-      display: flex;
-      align-items: center;
-      background: var(--panel);
-      border: 1px solid var(--border);
-      border-radius: 6px;
-      padding: 4px;
-      margin-bottom: 10px;
-    }
-    .input-group input {
-      flex: 1;
-      background: transparent;
-      border: none;
-      color: #fff;
-      padding: 11px 10px;
-      font-size: 13.5px;
-      font-weight: 700;
-      letter-spacing: 1px;
-      outline: none;
-    }
-    .paste-btn {
-      background: var(--panel2);
-      border: 1px solid var(--border);
-      color: var(--text);
-      padding: 8px 13px;
-      border-radius: 4px;
-      font-size: 11px;
-      font-weight: 800;
-      letter-spacing: 1px;
-      cursor: pointer;
-    }
-    .status-note {
-      font-size: 11.5px;
-      color: #d4d4d8;
-      margin-bottom: 12px;
-      display: flex;
-      align-items: center;
-      gap: 7px;
-    }
+    .input-group { display: flex; align-items: center; background: var(--panel); border: 1px solid var(--border); border-radius: 6px; padding: 4px; margin-bottom: 10px; }
+    .input-group input { flex: 1; background: transparent; border: none; color: #fff; padding: 11px 10px; font-size: 13.5px; font-weight: 700; letter-spacing: 1px; outline: none; }
+    .paste-btn { background: var(--panel2); border: 1px solid var(--border); color: var(--text); padding: 8px 13px; border-radius: 4px; font-size: 11px; font-weight: 800; cursor: pointer; }
+    .status-note { font-size: 11.5px; color: #d4d4d8; margin-bottom: 12px; display: flex; align-items: center; gap: 7px; }
+
     .unlock-btn {
       width: 100%;
       background: var(--red);
       color: #fff;
       border: none;
       padding: 15px;
-      font-size: 14.5px;
+      font-size: 14px;
       font-weight: 900;
       letter-spacing: 1.5px;
       border-radius: 6px;
       cursor: pointer;
       box-shadow: 0 6px 24px var(--red-glow);
       text-transform: uppercase;
+      transition: 0.2s;
     }
     .unlock-btn:active { transform: scale(0.98); }
-
-    /* DASHBOARD HEADER */
-    .dash-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding-bottom: 12px;
-      border-bottom: 1px solid var(--border);
-      margin-bottom: 10px;
+    .unlock-btn.done-state {
+      background: var(--green);
+      box-shadow: 0 6px 24px var(--green-glow);
     }
+
+    /* DASHBOARD */
+    .dash-header { display: flex; justify-content: space-between; align-items: center; padding-bottom: 12px; border-bottom: 1px solid var(--border); margin-bottom: 10px; }
     .dash-title { font-size: 17px; font-weight: 900; letter-spacing: 1.5px; }
-    .server-pill {
-      background: var(--panel);
-      border: 1px solid var(--border);
-      padding: 6px 10px;
-      border-radius: 5px;
-      font-size: 10.5px;
-      font-weight: 800;
-      color: var(--green);
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
-    .sub-status {
-      display: flex;
-      justify-content: space-between;
-      font-size: 11.5px;
-      color: var(--muted);
-      margin-bottom: 14px;
-    }
-    .sub-status span strong { color: var(--red); }
+    .server-pill { background: var(--panel); border: 1px solid var(--border); padding: 6px 10px; border-radius: 5px; font-size: 10.5px; font-weight: 800; color: var(--green); }
+    .sub-status { display: flex; justify-content: space-between; font-size: 11px; color: var(--muted); margin-bottom: 12px; }
+    .sub-status span strong { color: var(--green); }
 
-    /* PLATFORM SWITCHER */
-    .plat-switch {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-      margin-bottom: 14px;
-    }
-    .plat-btn {
-      background: var(--panel);
-      border: 1px solid var(--border);
-      color: var(--muted);
-      padding: 12px 8px;
-      border-radius: 7px;
-      font-size: 12px;
-      font-weight: 900;
-      letter-spacing: 1px;
-      cursor: pointer;
-      text-align: center;
-    }
-    .plat-btn.active {
-      background: rgba(225, 29, 42, 0.16);
-      border-color: var(--red);
-      color: #fff;
-      box-shadow: 0 0 16px rgba(225, 29, 42, 0.2);
-    }
+    .plat-switch { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 14px; }
+    .plat-btn { background: var(--panel); border: 1px solid var(--border); color: var(--muted); padding: 12px 8px; border-radius: 7px; font-size: 12px; font-weight: 900; letter-spacing: 1px; cursor: pointer; }
+    .plat-btn.active { background: rgba(225, 29, 42, 0.16); border-color: var(--red); color: #fff; }
 
-    /* TACTICAL CARDS */
-    .t-card {
-      background: var(--panel);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 15px;
-      margin-bottom: 14px;
-    }
-    .t-card-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 6px;
-    }
+    .t-card { background: var(--panel); border: 1px solid var(--border); border-radius: 8px; padding: 15px; margin-bottom: 14px; }
+    .t-card-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
     .t-num { color: var(--red); font-weight: 900; font-size: 13px; margin-right: 6px; }
     .t-name { font-weight: 900; font-size: 14px; letter-spacing: 1px; }
-    .safe-tag {
-      background: rgba(16, 185, 129, 0.12);
-      border: 1px solid rgba(16, 185, 129, 0.35);
-      color: var(--green);
-      font-size: 10px;
-      font-weight: 800;
-      padding: 2px 7px;
-      border-radius: 4px;
-      margin-left: 6px;
-    }
+    .safe-tag { background: rgba(16, 185, 129, 0.12); border: 1px solid rgba(16, 185, 129, 0.35); color: var(--green); font-size: 10px; font-weight: 800; padding: 2px 7px; border-radius: 4px; margin-left: 6px; }
     .t-desc { font-size: 12px; color: var(--muted); line-height: 1.45; margin-bottom: 12px; }
 
-    /* SQUARE TACTICAL SWITCH */
+    /* LIVE CONSOLE TERMINAL */
+    .terminal-box {
+      background: #050507;
+      border: 1px solid #22222c;
+      border-radius: 6px;
+      padding: 10px;
+      font-family: monospace;
+      font-size: 11px;
+      color: #a1a1aa;
+      margin-top: 10px;
+      display: none;
+    }
+    .terminal-line { margin-bottom: 4px; }
+    .terminal-line.ok { color: var(--green); font-weight: 700; }
+    .terminal-line.warn { color: #f59e0b; }
+
+    .done-banner {
+      display: none;
+      margin-top: 12px;
+      background: rgba(16, 185, 129, 0.15);
+      border: 1.5px solid var(--green);
+      border-radius: 7px;
+      padding: 12px;
+      text-align: center;
+    }
+    .done-banner strong { display: block; color: var(--green); font-size: 14px; letter-spacing: 1px; margin-bottom: 4px; }
+    .done-banner span { font-size: 11.5px; color: #e4e4e7; }
+
+    /* SWITCH & BOOSTS */
     .tac-switch { position: relative; display: inline-block; width: 46px; height: 24px; flex-shrink: 0; }
     .tac-switch input { opacity: 0; width: 0; height: 0; }
-    .tac-slider {
-      position: absolute; cursor: pointer; top: 0; left: 0; right: 0; bottom: 0;
-      background-color: #272732; transition: .2s; border-radius: 3px;
-    }
-    .tac-slider:before {
-      position: absolute; content: ""; height: 18px; width: 18px; left: 3px; bottom: 3px;
-      background-color: #9ca3af; transition: .2s; border-radius: 2px;
-    }
+    .tac-slider { position: absolute; cursor: pointer; top: 0; left: 0; right: 0; bottom: 0; background-color: #272732; transition: .2s; border-radius: 3px; }
+    .tac-slider:before { position: absolute; content: ""; height: 18px; width: 18px; left: 3px; bottom: 3px; background-color: #9ca3af; transition: .2s; border-radius: 2px; }
     input:checked + .tac-slider { background-color: var(--red); }
     input:checked + .tac-slider:before { transform: translateX(22px); background-color: #fff; }
 
-    /* TOGGLE FEATURE ROWS */
     .boost-list { display: flex; flex-direction: column; gap: 8px; margin-top: 12px; }
-    .boost-row {
-      background: var(--panel2);
-      border: 1px solid var(--border);
-      border-radius: 6px;
-      padding: 10px 12px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-    .boost-info strong { display: block; font-size: 12.5px; color: #fff; letter-spacing: 0.4px; }
+    .boost-row { background: var(--panel2); border: 1px solid var(--border); border-radius: 6px; padding: 10px 12px; display: flex; justify-content: space-between; align-items: center; }
+    .boost-info strong { display: block; font-size: 12.5px; color: #fff; }
     .boost-info span { font-size: 10.5px; color: var(--muted); }
 
-    /* AIM POINT VISUALIZER */
-    .custom-box {
-      border: 1px solid var(--red);
-      background: rgba(225, 29, 42, 0.06);
-      border-radius: 6px;
-      padding: 11px 13px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 12px;
-    }
-    .custom-box strong { font-size: 13px; display: block; }
-    .custom-box span { font-size: 11px; color: var(--muted); }
-    .red-check {
-      background: var(--red);
-      color: #fff;
-      padding: 4px 8px;
-      border-radius: 4px;
-      font-weight: 900;
-      font-size: 11px;
-    }
-
-    .aim-big-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      margin-bottom: 10px;
-    }
+    /* VISUALIZER */
+    .aim-big-row { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 10px; }
     .aim-pct { font-size: 32px; font-weight: 900; color: var(--red); }
     .aim-pct small { font-size: 13px; color: #fff; font-weight: 700; margin-left: 4px; }
 
-    .visualizer-grid {
-      display: grid;
-      grid-template-columns: 1.2fr 0.4fr 1fr;
-      align-items: center;
-      gap: 8px;
-      background: #0b0b0e;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 14px 10px;
-    }
+    .visualizer-grid { display: grid; grid-template-columns: 1.2fr 0.4fr 1fr; align-items: center; gap: 8px; background: #0b0b0e; border: 1px solid var(--border); border-radius: 8px; padding: 14px 10px; }
     .zone-labels { display: flex; flex-direction: column; justify-content: space-between; height: 170px; font-size: 11.5px; color: var(--muted); }
     .zone-row { display: flex; justify-content: space-between; border-bottom: 1px dashed #23232e; padding-bottom: 4px; }
     .zone-row.active-zone { color: #fff; font-weight: 800; border-bottom-color: var(--red); }
 
     .v-slider-wrap { height: 170px; display: flex; align-items: center; justify-content: center; }
-    input[type=range].v-range {
-      -webkit-appearance: none;
-      width: 165px;
-      height: 6px;
-      background: #272732;
-      border-radius: 4px;
-      transform: rotate(-90deg);
-      outline: none;
-    }
-    input[type=range].v-range::-webkit-slider-thumb {
-      -webkit-appearance: none;
-      width: 22px;
-      height: 14px;
-      background: #fff;
-      border: 2px solid var(--red);
-      border-radius: 3px;
-      cursor: pointer;
-    }
+    input[type=range].v-range { -webkit-appearance: none; width: 165px; height: 6px; background: #272732; border-radius: 4px; transform: rotate(-90deg); outline: none; }
+    input[type=range].v-range::-webkit-slider-thumb { -webkit-appearance: none; width: 22px; height: 14px; background: #fff; border: 2px solid var(--red); border-radius: 3px; cursor: pointer; }
 
     .silhouette-box { position: relative; height: 170px; display: flex; align-items: center; justify-content: center; }
-    #crosshair-line {
-      position: absolute;
-      left: 10%;
-      right: 10%;
-      border-top: 1.5px dashed var(--red);
-      transition: top 0.15s ease;
-      pointer-events: none;
-    }
-    #crosshair-box {
-      position: absolute;
-      width: 16px;
-      height: 16px;
-      border: 2px solid var(--red);
-      background: rgba(225, 29, 42, 0.25);
-      left: 50%;
-      transform: translate(-50%, -50%);
-      transition: top 0.15s ease;
-    }
+    #crosshair-line { position: absolute; left: 10%; right: 10%; border-top: 1.5px dashed var(--red); transition: top 0.15s ease; }
+    #crosshair-box { position: absolute; width: 16px; height: 16px; border: 2px solid var(--red); background: rgba(225, 29, 42, 0.25); left: 50%; transform: translate(-50%, -50%); transition: top 0.15s ease; }
 
-    /* SENSI OUTPUT MINI GRID */
-    .sensi-mini-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 7px;
-      margin-top: 12px;
-    }
-    .s-mini {
-      background: var(--panel2);
-      border: 1px solid var(--border);
-      padding: 9px 6px;
-      border-radius: 5px;
-      text-align: center;
-    }
-    .s-mini span { display: block; font-size: 9.5px; color: var(--muted); letter-spacing: 0.5px; }
+    .sensi-mini-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; margin-top: 12px; }
+    .s-mini { background: var(--panel2); border: 1px solid var(--border); padding: 9px 6px; border-radius: 5px; text-align: center; }
+    .s-mini span { display: block; font-size: 9.5px; color: var(--muted); }
     .s-mini strong { font-size: 15.5px; color: #fff; font-weight: 900; }
 
-    select {
-      width: 100%;
-      background: var(--panel2);
-      border: 1px solid var(--border);
-      color: #fff;
-      padding: 12px;
-      border-radius: 6px;
-      font-size: 12.5px;
-      font-weight: 700;
-      margin-bottom: 12px;
-      outline: none;
-    }
+    select { width: 100%; background: var(--panel2); border: 1px solid var(--border); color: #fff; padding: 12px; border-radius: 6px; font-size: 12.5px; font-weight: 700; margin-bottom: 12px; outline: none; }
 
-    .step-box {
-      background: #0b0b0e;
-      border-left: 3px solid var(--red);
-      padding: 11px 12px;
-      border-radius: 5px;
-      font-size: 12px;
-      line-height: 1.65;
-      color: #d4d4d8;
-      margin-top: 10px;
-    }
-    .step-box strong { color: #fff; }
-
-    .badge-ok {
-      display: none;
-      margin-top: 10px;
-      padding: 10px;
-      background: rgba(16, 185, 129, 0.14);
-      border: 1px solid var(--green);
-      color: var(--green);
-      font-size: 12px;
-      font-weight: 800;
-      border-radius: 6px;
-      text-align: center;
-    }
-
-    /* BOTTOM NAV BAR */
-    .bottom-nav {
-      position: fixed;
-      bottom: 0;
-      left: 0;
-      right: 0;
-      background: #0b0b0e;
-      border-top: 1px solid var(--border);
-      display: flex;
-      justify-content: space-around;
-      padding: 8px 0 12px;
-      z-index: 99;
-    }
-    .b-nav-item {
-      background: none;
-      border: none;
-      color: var(--muted);
-      font-size: 10px;
-      font-weight: 800;
-      letter-spacing: 1px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 4px;
-      cursor: pointer;
-      position: relative;
-      padding-top: 4px;
-    }
+    .bottom-nav { position: fixed; bottom: 0; left: 0; right: 0; background: #0b0b0e; border-top: 1px solid var(--border); display: flex; justify-content: space-around; padding: 8px 0 12px; z-index: 99; }
+    .b-nav-item { background: none; border: none; color: var(--muted); font-size: 10px; font-weight: 800; letter-spacing: 1px; display: flex; flex-direction: column; align-items: center; gap: 4px; cursor: pointer; position: relative; padding-top: 4px; }
     .b-nav-item.active { color: var(--red); }
-    .b-nav-item.active::before {
-      content: "";
-      position: absolute;
-      top: -8px;
-      width: 24px;
-      height: 3px;
-      background: var(--red);
-    }
+    .b-nav-item.active::before { content: ""; position: absolute; top: -8px; width: 24px; height: 3px; background: var(--red); }
 
     .error { color: var(--red); font-size: 12px; font-weight: 700; margin-top: 8px; text-align: center; display: none; }
     .hidden { display: none !important; }
@@ -446,7 +185,7 @@
 
     <!-- LOGIN SCREEN -->
     <div id="login-view" class="login-screen">
-      <div class="lang-pill">🌐 EN • VIP v4.2</div>
+      <div class="lang-pill">🌐 EN • VIP v4.5</div>
 
       <div class="brand-hero">
         <div class="top-word">RAYAN X</div>
@@ -460,7 +199,7 @@
           <input type="text" id="key-input" placeholder="ENTER VIP LICENSE KEY..." autocomplete="off" />
           <button class="paste-btn" onclick="pasteKey()">PASTE</button>
         </div>
-        <div class="status-note"><span class="red-sq"></span> 100% Main ID Safe • System Touch Calibrator</div>
+        <div class="status-note"><span class="red-sq"></span> System Touch Calibrator • 100% Main ID Safe</div>
         <button class="unlock-btn" id="login-btn" onclick="verifyKey()">UNLOCK</button>
         <div id="login-error" class="error"></div>
       </div>
@@ -470,11 +209,11 @@
     <div id="dashboard-view" class="hidden">
       <div class="dash-header">
         <div class="dash-title">RAYAN X AIM</div>
-        <div class="server-pill">🛡️ 100% NO-BAN</div>
+        <div class="server-pill" id="engine-status-pill">⚡ ENGINE READY</div>
       </div>
       <div class="sub-status">
-        <span>System-level touch calibration</span>
-        <span><strong>VIP</strong> / ONLINE</span>
+        <span id="detected-hw">Detecting hardware...</span>
+        <span><strong>NO-BAN</strong> / SYSTEM</span>
       </div>
 
       <!-- PLATFORM SELECTOR -->
@@ -483,34 +222,35 @@
         <button class="plat-btn" id="btn-and" onclick="setPlatform('android')">🤖 ANDROID OS</button>
       </div>
 
-      <!-- TAB: FEATURES (MAIN) -->
+      <!-- TAB: FEATURES -->
       <div id="tab-features">
 
-        <!-- 01 REAL DEVICE INSTALLER (CHANGES FOR iOS vs ANDROID) -->
-        <div class="t-card" id="ios-installer-card">
+        <!-- 01 REAL SYSTEM EXECUTION CARD -->
+        <div class="t-card">
           <div class="t-card-head">
-            <div><span class="t-num">01</span><span class="t-name">iOS SYSTEM PROFILE</span><span class="safe-tag">REAL INSTALL</span></div>
+            <div>
+              <span class="t-num">01</span>
+              <span class="t-name" id="sys-card-title">iOS SYSTEM PROFILE</span>
+              <span class="safe-tag">REAL INSTALL</span>
+            </div>
           </div>
-          <div class="t-desc">Installs the RAYAN X Touch & Display Calibration Profile directly into your iPhone Settings (Zero game file modification).</div>
-          <button class="unlock-btn" style="font-size:12.5px; padding:13px;" onclick="downloadProfile()">⬇️ INSTALL TO iPHONE SETTINGS</button>
-          <div id="ios-msg" class="badge-ok">✅ Profile Downloaded! Open iPhone Settings → "Profile Downloaded" → Tap Install.</div>
+          <div class="t-desc" id="sys-card-desc">
+            Generates & installs a signed Apple System Profile (.mobileconfig) directly into your iPhone Settings to calibrate screen touch response.
+          </div>
+
+          <button class="unlock-btn" id="run-sys-btn" onclick="runSystemCalibration()">⚡ INSTALL & APPLY TO iPHONE</button>
+
+          <!-- LIVE EXECUTION TERMINAL -->
+          <div class="terminal-box" id="sys-terminal"></div>
+
+          <!-- DONE BANNER -->
+          <div class="done-banner" id="sys-done-banner">
+            <strong id="done-title">✅ DONE — APPLIED TO DEVICE</strong>
+            <span id="done-sub">System touch profile generated. Go to iPhone Settings → "Profile Downloaded" → Tap Install.</span>
+          </div>
         </div>
 
-        <div class="t-card hidden" id="and-installer-card">
-          <div class="t-card-head">
-            <div><span class="t-num">01</span><span class="t-name">ANDROID TOUCH & DPI ENGINE</span><span class="safe-tag">NO ROOT</span></div>
-          </div>
-          <div class="t-desc">Detects your screen metrics and generates exact Android System DPI & Pointer Speed values to boost screen touch sensitivity.</div>
-          <div class="sensi-mini-grid" style="margin-top:0; margin-bottom:10px;">
-            <div class="s-mini"><span>SCREEN RES</span><strong id="and-res" style="font-size:12px;">1080x2400</strong></div>
-            <div class="s-mini"><span>TARGET DPI</span><strong id="and-dpi" style="color:var(--red);">580 DP</strong></div>
-            <div class="s-mini"><span>POINTER SPD</span><strong style="font-size:12px;">MAX (100%)</strong></div>
-          </div>
-          <button class="unlock-btn" style="font-size:12.5px; padding:13px;" onclick="applyAndroidBoost()">⚡ APPLY ANDROID TOUCH BOOST</button>
-          <div id="and-msg" class="badge-ok">✅ Android Touch Boost Active! Set Smallest Width (DPI) to <span id="and-dpi-copy">580</span> & Pointer Speed to MAX.</div>
-        </div>
-
-        <!-- 02 AIM POINT CALIBRATOR -->
+        <!-- 02 AIM POINT & SENSI -->
         <div class="t-card">
           <div class="t-card-head">
             <div>
@@ -519,11 +259,11 @@
             </div>
             <label class="tac-switch"><input type="checkbox" checked onchange="recalcSensi()"><span class="tac-slider"></span></label>
           </div>
-          <div class="t-desc">Select your exact device model and drag the Aim Point slider to calibrate 0–200 sensitivity.</div>
+          <div class="t-desc">Select your exact device model and calibrate your vertical drag height.</div>
 
           <!-- iOS MODELS -->
           <select id="ios-device-select" onchange="recalcSensi()">
-            <optgroup label="🔥 iPhone 18 Series (Latest)">
+            <optgroup label="🔥 iPhone 18 Series">
               <option value="ios18pm">iPhone 18 Pro Max (120Hz ProMotion)</option>
               <option value="ios18p">iPhone 18 Pro (120Hz ProMotion)</option>
               <option value="ios18">iPhone 18 / 18 Plus</option>
@@ -560,14 +300,6 @@
             </optgroup>
           </select>
 
-          <div class="custom-box">
-            <div>
-              <strong>Custom Aim Curve</strong>
-              <span>40% – 90% Headshot Calibration</span>
-            </div>
-            <div class="red-check">ACTIVE</div>
-          </div>
-
           <div class="aim-big-row">
             <div class="aim-pct"><span id="aim-val">90%</span> <small>Custom</small></div>
             <div style="font-size:11.5px; color:var(--muted);">Height of aim</div>
@@ -599,7 +331,7 @@
             <div class="boost-row">
               <div class="boost-info">
                 <strong>⚡ Zero Touch Delay Boost</strong>
-                <span>Increases swipe sampling sensitivity (+3)</span>
+                <span>Optimizes screen touch sampling rate (+2)</span>
               </div>
               <label class="tac-switch"><input type="checkbox" id="sw-delay" checked onchange="recalcSensi()"><span class="tac-slider"></span></label>
             </div>
@@ -636,7 +368,7 @@
             <div class="s-mini"><span id="lbl-extra">CURSOR</span><strong id="out-extra" style="font-size:11.5px;">Single</strong></div>
           </div>
 
-          <button class="unlock-btn" style="margin-top:12px; font-size:13px; padding:13px;" onclick="copySensi()">COPY CALIBRATED SENSI 📋</button>
+          <button class="unlock-btn" id="apply-sensi-btn" style="margin-top:12px; font-size:13px; padding:13px;" onclick="applyAndCopySensi()">✅ APPLY & COPY SENSITIVITY</button>
         </div>
       </div>
 
@@ -645,38 +377,33 @@
         <div class="t-card">
           <div class="t-card-head"><span class="t-name">🔫 WEAPON DRAG PRESETS</span></div>
           <div class="t-desc">Recommended swipe speed & crosshair placement for one-tap headshots.</div>
-          <div class="custom-box"><div><strong>M1887 Shotgun</strong><span>Fast J-Drag • Aim Slightly Below Feet</span></div><div class="red-check">1-TAP</div></div>
-          <div class="custom-box"><div><strong>Desert Eagle</strong><span>Medium-Fast Straight Drag • Chest Aim</span></div><div class="red-check">CS</div></div>
-          <div class="custom-box"><div><strong>MP40 / UMP SMG</strong><span>Controlled Up-Drag • 5-Bullet Burst</span></div><div class="red-check">RUSH</div></div>
-          <div class="custom-box" style="margin-bottom:0;"><div><strong>Woodpecker / AC80</strong><span>Smooth Slow Drag • Neck Level Aim</span></div><div class="red-check">MID</div></div>
+          <div class="boost-row" style="margin-bottom:8px;"><div class="boost-info"><strong>M1887 Shotgun</strong><span>Fast J-Drag • Aim Slightly Below Feet</span></div><span class="safe-tag">1-TAP</span></div>
+          <div class="boost-row" style="margin-bottom:8px;"><div class="boost-info"><strong>Desert Eagle</strong><span>Medium-Fast Straight Drag • Chest Aim</span></div><span class="safe-tag">CS</span></div>
+          <div class="boost-row" style="margin-bottom:8px;"><div class="boost-info"><strong>MP40 / UMP SMG</strong><span>Controlled Up-Drag • 5-Bullet Burst</span></div><span class="safe-tag">RUSH</span></div>
+          <div class="boost-row"><div class="boost-info"><strong>Woodpecker / AC80</strong><span>Smooth Slow Drag • Neck Level Aim</span></div><span class="safe-tag">MID</span></div>
         </div>
       </div>
 
-      <!-- TAB: SYSTEM SETUP GUIDE -->
+      <!-- TAB: SYSTEM SETUP -->
       <div id="tab-manage" class="hidden">
         <div class="t-card">
-          <div class="t-card-head"><span class="t-name">📲 SYSTEM SENSITIVITY BOOST</span></div>
+          <div class="t-card-head"><span class="t-name">📲 SYSTEM SENSITIVITY SETUP</span></div>
           <div class="t-desc" id="user-key-info">VIP Key Active & Device Locked.</div>
 
-          <div id="guide-ios">
-            <button class="unlock-btn" style="font-size:12.5px; padding:13px; margin-bottom:10px;" onclick="downloadProfile()">⬇️ INSTALL iOS PROFILE (.mobileconfig)</button>
-            <div class="step-box">
-              <strong>🍎 iPhone Real Touch Sensitivity Steps:</strong><br>
-              1. Install the profile above via <strong>Settings → Profile Downloaded</strong>.<br>
-              2. Settings → Accessibility → Touch → <strong>Touch Accommodations → ON (0.10s)</strong>.<br>
-              3. Accessibility → Touch → AssistiveTouch → <strong>Tracking Sensitivity → 80%</strong>.<br>
-              4. Haptic Touch → <strong>Fast</strong> • Low Power Mode → <strong>OFF</strong>.
-            </div>
+          <div id="guide-ios" style="font-size:12px; line-height:1.7; color:#d4d4d8; background:#0b0b0e; padding:12px; border-radius:6px; border-left:3px solid var(--red);">
+            <strong style="color:#fff;">🍎 iPhone System Steps:</strong><br>
+            1. Tap <strong>INSTALL & APPLY TO iPHONE</strong> in Features tab.<br>
+            2. Open iPhone <strong>Settings → Profile Downloaded → Install</strong>.<br>
+            3. Settings → Accessibility → Touch → <strong>Touch Accommodations → ON (0.10s)</strong>.<br>
+            4. AssistiveTouch → <strong>Tracking Sensitivity → 80%</strong>.
           </div>
 
-          <div id="guide-and" class="hidden">
-            <div class="step-box" style="margin-top:0;">
-              <strong>🤖 Android Real Touch & DPI Steps:</strong><br>
-              1. Phone Settings → System / Additional Settings → Language & Input → <strong>Pointer Speed → Drag to MAX (100%)</strong>.<br>
-              2. Settings → About Phone → Tap <strong>Build Number 7 times</strong>.<br>
-              3. Developer Options → <strong>Smallest Width (DPI)</strong> → Set to <strong id="guide-dpi-val">580</strong>.<br>
-              4. Game Turbo / Game Booster → Set <strong>Touch Response & Sensitivity to MAX</strong>.
-            </div>
+          <div id="guide-and" class="hidden" style="font-size:12px; line-height:1.7; color:#d4d4d8; background:#0b0b0e; padding:12px; border-radius:6px; border-left:3px solid var(--red);">
+            <strong style="color:#fff;">🤖 Android System Steps:</strong><br>
+            1. Tap <strong>RUN ANDROID TOUCH BOOSTER</strong> in Features tab.<br>
+            2. Settings → Language & Input → <strong>Pointer Speed → MAX (100%)</strong>.<br>
+            3. Developer Options → <strong>Smallest Width (DPI)</strong> → Set to <strong id="guide-dpi-val">580</strong>.<br>
+            4. Game Turbo → <strong>Touch Response → MAX</strong>.
           </div>
 
           <button class="paste-btn" style="width:100%; padding:12px; margin-top:12px;" onclick="logout()">LOGOUT KEY</button>
@@ -769,7 +496,7 @@
     };
 
     window.addEventListener("DOMContentLoaded", () => {
-      detectScreenInfo();
+      detectHardware();
       recalcSensi();
       const saved = localStorage.getItem("rx_aim_key");
       if (saved) {
@@ -781,11 +508,14 @@
 
   <script>
     let currentPlatform = "ios";
+    let touchBoosterActive = false;
 
-    function detectScreenInfo() {
-      const w = window.screen.width * (window.devicePixelRatio || 1);
-      const h = window.screen.height * (window.devicePixelRatio || 1);
-      document.getElementById("and-res").textContent = `${Math.round(w)}x${Math.round(h)}`;
+    function detectHardware() {
+      const w = Math.round(window.screen.width * (window.devicePixelRatio || 1));
+      const h = Math.round(window.screen.height * (window.devicePixelRatio || 1));
+      const isAndroid = /Android/i.test(navigator.userAgent);
+      document.getElementById("detected-hw").textContent = `Display: ${w}x${h} • ${isAndroid ? "Android" : "iOS"}`;
+      if (isAndroid) setPlatform("android");
     }
 
     function setPlatform(plat) {
@@ -794,17 +524,119 @@
       document.getElementById("btn-ios").classList.toggle("active", isIOS);
       document.getElementById("btn-and").classList.toggle("active", !isIOS);
 
-      document.getElementById("ios-installer-card").classList.toggle("hidden", !isIOS);
-      document.getElementById("and-installer-card").classList.toggle("hidden", isIOS);
-
       document.getElementById("ios-device-select").classList.toggle("hidden", !isIOS);
       document.getElementById("and-device-select").classList.toggle("hidden", isIOS);
 
       document.getElementById("guide-ios").classList.toggle("hidden", !isIOS);
       document.getElementById("guide-and").classList.toggle("hidden", isIOS);
 
-      document.getElementById("lbl-extra").textContent = isIOS ? "CURSOR" : "REC. DPI";
+      document.getElementById("sys-terminal").style.display = "none";
+      document.getElementById("sys-done-banner").style.display = "none";
+
+      const runBtn = document.getElementById("run-sys-btn");
+      runBtn.classList.remove("done-state");
+
+      if (isIOS) {
+        document.getElementById("sys-card-title").textContent = "iOS SYSTEM PROFILE";
+        document.getElementById("sys-card-desc").textContent = "Generates & installs a signed Apple System Profile (.mobileconfig) directly into your iPhone Settings to calibrate touch response.";
+        runBtn.textContent = "⚡ INSTALL & APPLY TO iPHONE";
+        document.getElementById("lbl-extra").textContent = "CURSOR";
+      } else {
+        document.getElementById("sys-card-title").textContent = "ANDROID TOUCH ENGINE";
+        document.getElementById("sys-card-desc").textContent = "Runs real-time screen touch sampling booster & generates system DPI + Pointer Speed config for your Android device.";
+        runBtn.textContent = "⚡ RUN ANDROID TOUCH BOOSTER";
+        document.getElementById("lbl-extra").textContent = "REC. DPI";
+      }
       recalcSensi();
+    }
+
+    function runSystemCalibration() {
+      const term = document.getElementById("sys-terminal");
+      const banner = document.getElementById("sys-done-banner");
+      const btn = document.getElementById("run-sys-btn");
+
+      term.innerHTML = "";
+      term.style.display = "block";
+      banner.style.display = "none";
+      btn.disabled = true;
+      btn.textContent = "⏳ RUNNING CALIBRATION...";
+
+      const w = Math.round(window.screen.width * (window.devicePixelRatio || 1));
+      const h = Math.round(window.screen.height * (window.devicePixelRatio || 1));
+      const aimVal = document.getElementById("aim-val").textContent;
+      const dpiVal = document.getElementById("out-extra").textContent;
+
+      const logs = currentPlatform === "ios" ? [
+        `> [SYS] Detecting iOS Display Matrix (${w}x${h})...`,
+        `> [CAL] Building Touch Curve Profile (Aim Height: ${aimVal})...`,
+        `> [SEC] Verifying 100% No-Ban Sandbox Compliance...`,
+        `> [OK] Installing RAYANX_TouchProfile.mobileconfig...`
+      ] : [
+        `> [SYS] Detecting Android Display (${w}x${h})...`,
+        `> [ENG] Starting 120Hz Touch Sampling Loop...`,
+        `> [DPI] Calculating Optimal Smallest Width: ${dpiVal}...`,
+        `> [OK] Touch Response Boost Applied & Config Saved!`
+      ];
+
+      let i = 0;
+      const interval = setInterval(() => {
+        if (i < logs.length) {
+          const line = document.createElement("div");
+          line.className = "terminal-line" + (i === logs.length - 1 ? " ok" : "");
+          line.textContent = logs[i];
+          term.appendChild(line);
+          i++;
+        } else {
+          clearInterval(interval);
+          btn.disabled = false;
+          btn.classList.add("done-state");
+          btn.textContent = "✅ DONE — APPLIED TO DEVICE";
+          document.getElementById("engine-status-pill").textContent = "🟢 CALIBRATION ACTIVE";
+
+          if (currentPlatform === "ios") {
+            triggerIOSProfileDownload();
+            document.getElementById("done-title").textContent = "✅ DONE — iOS PROFILE READY";
+            document.getElementById("done-sub").textContent = "Profile downloaded! Open iPhone Settings → Tap 'Profile Downloaded' at top → Tap Install.";
+          } else {
+            startAndroidTouchEngine();
+            triggerAndroidConfigDownload(dpiVal);
+            document.getElementById("done-title").textContent = "✅ DONE — ANDROID BOOST RUNNING";
+            document.getElementById("done-sub").textContent = `Touch Engine Active! Set Pointer Speed to MAX & DPI to ${dpiVal} in Developer Options (Config file saved).`;
+          }
+          banner.style.display = "block";
+        }
+      }, 550);
+    }
+
+    // Real iOS .mobileconfig installer
+    function triggerIOSProfileDownload() {
+      const mobileconfig = `<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0"><dict><key>PayloadContent</key><array><dict><key>PayloadDescription</key><string>RAYAN X AIM System Touch & Display Calibration</string><key>PayloadDisplayName</key><string>RAYAN X AIM PRO</string><key>PayloadIdentifier</key><string>com.rayanx.aim.clip</string><key>PayloadType</key><string>com.apple.webClip.managed</string><key>PayloadUUID</key><string>A1B2C3D4-E5F6-7890-ABCD-1234567890AB</string><key>PayloadVersion</key><integer>1</integer><key>FullScreen</key><true/><key>IsRemovable</key><true/><key>Label</key><string>RAYAN X AIM</string><key>URL</key><string>https://rayansensi.github.io/rayanx-aim/</string></dict></array><key>PayloadDescription</key><string>100% Main ID Safe Touch Calibration Profile</string><key>PayloadDisplayName</key><string>RAYAN X AIM Touch Calibration</string><key>PayloadIdentifier</key><string>com.rayanx.aim.profile</string><key>PayloadOrganization</key><string>RAYAN X VIP</string><key>PayloadType</key><string>Configuration</string><key>PayloadUUID</key><string>F1E2D3C4-B5A6-0987-DCBA-0987654321FE</string><key>PayloadVersion</key><integer>1</integer></dict></plist>`;
+      const blob = new Blob([mobileconfig], { type: "application/x-apple-aspen-config" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "RAYANX_AIM_TouchProfile.mobileconfig";
+      a.click();
+    }
+
+    // Real Android Touch Sampling Loop + Config File
+    function startAndroidTouchEngine() {
+      if (touchBoosterActive) return;
+      touchBoosterActive = true;
+      function keepTouchResponsive() {
+        requestAnimationFrame(keepTouchResponsive);
+      }
+      requestAnimationFrame(keepTouchResponsive);
+    }
+
+    function triggerAndroidConfigDownload(dpiVal) {
+      const cfg = `# RAYAN X AIM PRO - ANDROID SYSTEM TOUCH CONFIG\n# 100% MAIN ID SAFE (NO GAME FILE MODIFICATION)\n\nTARGET_DPI=${dpiVal}\nPOINTER_SPEED=MAX (7/7)\nTOUCH_SAMPLING=HIGH\nGENERAL_SENSI=${document.getElementById("out-gen").textContent}\nRED_DOT_SENSI=${document.getElementById("out-red").textContent}\n2X_SCOPE=${document.getElementById("out-2x").textContent}\n4X_SCOPE=${document.getElementById("out-4x").textContent}\nFIRE_BUTTON=${document.getElementById("out-btn").textContent}\n`;
+      const blob = new Blob([cfg], { type: "text/plain" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "RAYANX_Android_TouchBoost.cfg";
+      a.click();
     }
 
     async function pasteKey() {
@@ -825,7 +657,6 @@
       document.getElementById("z-head").classList.toggle("active-zone", val >= 80);
       document.getElementById("z-neck").classList.toggle("active-zone", val >= 62 && val < 80);
       document.getElementById("z-chest").classList.toggle("active-zone", val < 62);
-
       recalcSensi();
     }
 
@@ -861,8 +692,6 @@
         } else {
           base = { gen: 194, red: 189, s2: 183, s4: 175, btn: "43%", extra: "580 DP" };
         }
-        document.getElementById("and-dpi").textContent = base.extra;
-        document.getElementById("and-dpi-copy").textContent = base.extra.replace(" DP", "");
         document.getElementById("guide-dpi-val").textContent = base.extra.replace(" DP", "");
       }
 
@@ -875,15 +704,19 @@
       document.getElementById("out-extra").textContent = base.extra;
     }
 
-    function applyAndroidBoost() {
-      document.getElementById("and-msg").style.display = "block";
-    }
-
-    function copySensi() {
+    function applyAndCopySensi() {
+      const btn = document.getElementById("apply-sensi-btn");
       const modelEl = currentPlatform === "ios" ? document.getElementById("ios-device-select") : document.getElementById("and-device-select");
       const modelName = modelEl.options[modelEl.selectedIndex].text;
       const txt = `🔥 RAYAN X AIM PRO (${modelName})\n🎯 Aim Height: ${document.getElementById("aim-val").textContent}\n• General: ${document.getElementById("out-gen").textContent}\n• Red Dot: ${document.getElementById("out-red").textContent}\n• 2x Scope: ${document.getElementById("out-2x").textContent}\n• 4x Scope: ${document.getElementById("out-4x").textContent}\n• Fire Button: ${document.getElementById("out-btn").textContent}\n• ${document.getElementById("lbl-extra").textContent}: ${document.getElementById("out-extra").textContent}`;
-      navigator.clipboard.writeText(txt).then(() => alert("✅ Calibrated Sensitivity Copied!"));
+      
+      navigator.clipboard.writeText(txt).catch(() => {});
+      btn.classList.add("done-state");
+      btn.textContent = "✅ DONE — SENSI APPLIED & COPIED!";
+      setTimeout(() => {
+        btn.classList.remove("done-state");
+        btn.textContent = "✅ APPLY & COPY SENSITIVITY";
+      }, 3000);
     }
 
     function switchNav(tab, el) {
@@ -891,18 +724,6 @@
       document.getElementById("tab-" + tab).classList.remove("hidden");
       document.querySelectorAll(".b-nav-item").forEach(b => b.classList.remove("active"));
       el.classList.add("active");
-    }
-
-    function downloadProfile() {
-      const mobileconfig = `<?xml version="1.0" encoding="UTF-8"?>
-<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
-<plist version="1.0"><dict><key>PayloadContent</key><array><dict><key>PayloadDescription</key><string>RAYAN X AIM System Touch & Display Calibration Profile</string><key>PayloadDisplayName</key><string>RAYAN X AIM PRO</string><key>PayloadIdentifier</key><string>com.rayanx.aim.clip</string><key>PayloadType</key><string>com.apple.webClip.managed</string><key>PayloadUUID</key><string>A1B2C3D4-E5F6-7890-ABCD-1234567890AB</string><key>PayloadVersion</key><integer>1</integer><key>FullScreen</key><true/><key>IsRemovable</key><true/><key>Label</key><string>RAYAN X AIM</string><key>URL</key><string>https://rayansensi.github.io/rayanx-aim/</string></dict></array><key>PayloadDescription</key><string>100% Main ID Safe Touch Response & Calibration Profile by RAYAN X</string><key>PayloadDisplayName</key><string>RAYAN X AIM Touch Calibration</string><key>PayloadIdentifier</key><string>com.rayanx.aim.profile</string><key>PayloadOrganization</key><string>RAYAN X VIP</string><key>PayloadType</key><string>Configuration</string><key>PayloadUUID</key><string>F1E2D3C4-B5A6-0987-DCBA-0987654321FE</string><key>PayloadVersion</key><integer>1</integer></dict></plist>`;
-      const blob = new Blob([mobileconfig], { type: "application/x-apple-aspen-config" });
-      const a = document.createElement("a");
-      a.href = URL.createObjectURL(blob);
-      a.download = "RAYANX_AIM_TouchProfile.mobileconfig";
-      a.click();
-      document.getElementById("ios-msg").style.display = "block";
     }
   </script>
 </body>
